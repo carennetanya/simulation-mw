@@ -361,7 +361,7 @@ def make_arrivals(n, rate, seed=0):
     return out
 
 
-def simulate(walk, cfg, slot_of, orders, batching="fcfs", assign="dynamic", seq="fcfs", trace=None, station_mode=None, arrivals=None):
+def simulate(walk, cfg, slot_of, orders, batching="fcfs", assign="dynamic", seq="fcfs", trace=None, station_mode=None, arrivals=None, chooser=None):
     """One wave of orders, event driven.
 
     Stations: ONE order start station (green, walk.start) and S packing stations (red, walk.svc; default S = 1). Every tour starts at the
@@ -382,7 +382,8 @@ def simulate(walk, cfg, slot_of, orders, batching="fcfs", assign="dynamic", seq=
                   inside a station's pickers in dedicated mode)
        balanced = batches are pre-assigned to balance the ESTIMATED workload (LPT rule, longest batch first)
     seq (order of the batches a picker works on)
-       fcfs = lowest batch number first | spt = shortest ESTIMATED tour first.
+       fcfs = lowest batch number first | spt = shortest ESTIMATED tour first | rl = the batch chosen by a learned policy
+       (`chooser`, see rl_pick.py: at every decision it selects FCFS, SPT or LPT from the state of the wave).
     Online mode (cfg.arrival_rate > 0 or `arrivals` given; the model of Tang and Chew 1997): order i arrives at arrivals[i] (Poisson process);
     the orders are batched in windows of cfg.window consecutive orders (default cfg.window = cfg.batch_orders, i.e. fixed number of orders k per batch,
     FCFS in the sequence of arrival); a batch is RELEASED when the last order of its window has arrived, and a picker can only take released batches.
@@ -425,6 +426,9 @@ def simulate(walk, cfg, slot_of, orders, batching="fcfs", assign="dynamic", seq=
         batches.append(dict(release=release[gi], orders=g, skus=skus, cells=cells, items=sum(len(set(orders[i])) for i in g), est=est, pick_extra=pick_extra))
     nb = len(batches)
     key = (lambda b: (b, b)) if seq == "fcfs" else (lambda b: (batches[b]["est"], b))
+    if seq == "rl" and chooser is None:
+        raise ValueError("seq='rl' needs a trained chooser (rl_pick.train)")
+    taken = 0
     if assign not in ("dynamic", "static", "balanced"):
         raise ValueError(assign)
     load = [b["est"] + walk.d[(stations[0], walk.start)] + len(b["skus"]) * cfg.pick_steps + b["pick_extra"] + cfg.station_base + cfg.station_per_item * b["items"] for b in batches]
@@ -480,7 +484,8 @@ def simulate(walk, cfg, slot_of, orders, batching="fcfs", assign="dynamic", seq=
             if not avail:                              # online: no released batch yet -> wait until the first release
                 heapq.heappush(heap, (min(batches[x]["release"] for x in q), 1, p, pl))
                 continue
-            b = min(avail, key=key)
+            b = chooser.choose(t, avail, batches, station_free, nb - taken, nb, n_ord - len(order_done)) if seq == "rl" else min(avail, key=key)
+            taken += 1
             q.remove(b)
             bt = batches[b]
             st = stations[s]
@@ -655,14 +660,20 @@ class Ctx:
         return skus + self.empty, train, test        # + placeholders of the empty slots (if any)
 
     def run(self, study, sp, name, asg, test, pickers=None, **kw):
-        """pickers=None -> self.mcfg.n_pickers. kw: batching, assign, seq, station_mode."""
+        """pickers=None -> self.mcfg.n_pickers. kw: batching, assign, seq, station_mode, level_extra,
+        single=True -> single order picking (every order is its own tour; batching is not used)."""
         mc = self.mcfg if pickers is None else replace(self.mcfg, n_pickers=pickers)
         if "level_extra" in kw:                                   # sensitivity test: other pick-time extras per level
             mc = replace(mc, level_extra=tuple(kw.pop("level_extra")))
+        single = kw.pop("single", False)
+        if single:                                                # SINGLE ORDER picking: one order per tour (no batching)
+            mc = replace(mc, batch_items=0, batch_orders=1)
+            kw["batching"] = "fcfs"
         if mc.arrival_rate > 0 and "arrivals" not in kw:          # online mode: the same arrivals for every storage plan of a split
             kw = dict(kw, arrivals=make_arrivals(len(test), mc.arrival_rate, 5000 + sp))
         k = simulate(self.walk, mc, asg, test, **kw)
-        k.update(study=study, split=sp, strategy=name, pickers=mc.n_pickers, level_extra="-".join(map(str, mc.level_extra)),
+        k.update(study=study, split=sp, strategy=name, picking="single" if single else "batch",
+                 pickers=mc.n_pickers, level_extra="-".join(map(str, mc.level_extra)),
                  **{x: kw.get(x, "") for x in ("batching", "assign", "seq")},
                  station_mode=kw.get("station_mode") or mc.station_mode)
         self.runs.append(k)
@@ -678,7 +689,7 @@ def mean_of(runs, key):
 
 
 # ----- choosing the number of clusters k (data mining, TRAIN data only) -----
-K_GRID = [5, 10, 20, 40, 91, 100, 150, 250]       # 91 = number of sections (average cluster size 6)
+K_GRID = [5, 10, 20]       # candidate numbers of clusters; kept small (at most 20 clusters for 546 SKUs), as agreed with the professor
 
 
 def select_k(ctx, skus, train, n_val=100, ks=K_GRID, seed=0):

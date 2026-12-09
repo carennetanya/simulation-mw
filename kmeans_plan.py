@@ -1,17 +1,23 @@
 # -*- coding: utf-8 -*-
 """kmeans_plan.py - k-means as a comparison for the hierarchical (average linkage) clustering.
 
-SKU features = row of the Jaccard co-purchase similarity matrix (TRAIN orders only), so every SKU is described by how
-similar it is to all other SKUs. k-means (Euclidean, n_init = 10) clusters these rows; the clusters are placed with
-the same rule as the report (wh_sim.pack_clusters). Needs wh_sim.py, manual_sim.py, instacart_patch.py in the folder.
+SKU features = row of the Jaccard co-purchase similarity matrix (TRAIN orders only), so every SKU i is described by the
+vector J_i = (J_i1, ..., J_i546): how similar it is to all other SKUs. The features are NOT positions in the warehouse;
+the walking distance in the warehouse is used only afterwards, when the clusters are placed (wh_sim.pack_clusters).
 
-Run:  python kmeans_plan.py --splits 5 --ks 5 20 65
+Distance: Manhattan (rectilinear, L1) distance  |J_i - mu|_1 = sum_j |J_ij - mu_j|  (default), as agreed with the professor.
+Centre of a cluster: with the Manhattan distance, the point that minimizes the total distance to the members of a cluster
+is the coordinate-wise MEDIAN of their feature vectors (with the Euclidean distance it would be the mean). The algorithm
+therefore alternates (1) assign every SKU to the nearest centre (Manhattan) and (2) set every centre to the median of
+its members, until no SKU changes its cluster; 10 random starts (k-means++ seeding), the start with the smallest
+total Manhattan distance is kept. metric="euclidean" gives the old version (sklearn KMeans).
+
+Run:  python kmeans_plan.py --splits 5 --ks 5 10 20
 Output: kmeans_compare.csv and a table with walking distance / makespan (mean over splits, improvement vs random).
 """
 import argparse, csv, statistics, time
 from types import SimpleNamespace
 import numpy as np
-from sklearn.cluster import KMeans
 import wh_sim as W, manual_sim as M
 from instacart_patch import load_instacart
 
@@ -31,9 +37,52 @@ def jaccard_rows(skus, train):
     return S
 
 
-def kmeans_clusters(skus, train, k, seed=0):
+def _l1(X, C):
+    """Manhattan distance of every row of X to every centre of C -> (n, k)"""
+    return np.abs(X[:, None, :] - C[None, :, :]).sum(axis=2)
+
+
+def kmeans_manhattan(X, k, n_init=10, max_iter=100, seed=0):
+    """k-means with the Manhattan (L1) distance; the centre of a cluster is the coordinate-wise median of its members.
+    -> labels (one cluster index per row of X)"""
+    rng = np.random.default_rng(seed)
+    n = len(X)
+    best_cost, best_lab = np.inf, None
+    for _ in range(n_init):
+        # k-means++ seeding with the Manhattan distance
+        cen = [X[rng.integers(n)]]
+        dmin = np.abs(X - cen[0]).sum(axis=1)
+        for _ in range(1, k):
+            tot = dmin.sum()
+            c = X[rng.choice(n, p=dmin / tot)] if tot > 0 else X[rng.integers(n)]
+            cen.append(c)
+            dmin = np.minimum(dmin, np.abs(X - c).sum(axis=1))
+        cen = np.array(cen)
+        lab = None
+        for _ in range(max_iter):
+            D = _l1(X, cen)
+            new = D.argmin(axis=1)
+            for c in range(k):                         # an empty cluster takes the SKU that is farthest from its centre
+                if not np.any(new == c):
+                    far = int(D[np.arange(n), new].argmax())
+                    new[far] = c
+                    D[far, :] = 0
+            if lab is not None and np.array_equal(new, lab):
+                break
+            lab = new
+            cen = np.array([np.median(X[lab == c], axis=0) for c in range(k)])
+        cost = float(_l1(X, cen)[np.arange(n), lab].sum())
+        if cost < best_cost:
+            best_cost, best_lab = cost, lab.copy()
+    return best_lab
+
+
+def kmeans_clusters(skus, train, k, seed=0, metric="manhattan"):
     X = jaccard_rows(skus, train)
-    lab = KMeans(n_clusters=k, n_init=10, random_state=seed).fit_predict(X)
+    if metric == "manhattan":
+        lab = kmeans_manhattan(X, k, n_init=10, seed=seed)
+    else:
+                lab = KMeans(n_clusters=k, n_init=10, random_state=seed).fit_predict(X)
     out = {}
     for s, l in zip(skus, lab):
         out.setdefault(int(l), []).append(s)
@@ -44,7 +93,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--folder", default="archive")
     ap.add_argument("--splits", type=int, default=5)
-    ap.add_argument("--ks", type=int, nargs="+", default=[5, 20, 65])
+    ap.add_argument("--ks", type=int, nargs="+", default=[5, 10, 20])
     ap.add_argument("--seeds", type=int, default=3)
     a = ap.parse_args()
     orders = load_instacart(f"{a.folder}/products.csv", f"{a.folder}/order_products__train.csv", 546, 60000)
