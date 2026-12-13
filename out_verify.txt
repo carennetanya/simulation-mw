@@ -1,0 +1,4 @@
+1 order, 1 SKU                         hand {'steps': 20, 'makespan': 28}  simulation {'steps': 20, 'makespan': 28}  OK
+2 orders, single order picking         hand {'steps': 78, 'makespan': 94}  simulation {'steps': 78, 'makespan': 94}  OK
+2 orders in one batch                  hand {'steps': 44, 'makespan': 56}  simulation {'steps': 44, 'makespan': 56}  OK
+all hand calculations agree with the simulation

@@ -28,12 +28,13 @@ Picking policies:
 | `combined20.py`, `compare_rl.py`, `extra_tables.py` | combined policies and paired t-tests |
 | `sensitivity_level.py`, `sens_rl.py`, `sens_rlpick.py` | sensitivity analyses |
 | `batching_vs_exact.py` | heuristics compared with exact batching / exact TSP |
+| `verify_hand.py` | simulation checked against hand calculations |
 | `snapshot.py`, `fig_plans.py`, `visual_manual.py` | figures and animation |
 
 ## Running
 
 ```bash
-pip install numpy pandas scipy matplotlib
+pip install numpy scipy matplotlib
 JOBS=4 bash run_all.sh
 ```
 

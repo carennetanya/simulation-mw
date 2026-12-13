@@ -2,8 +2,8 @@
 """
 batching_vs_exact.py - how far are the batching heuristics from the EXACT optimum? (small instances)
 
-Batching model (item capacity): a batch may contain any set of orders whose total number of items (order lines) is at most the
-capacity Q (default 20; an order larger than Q forms a batch of its own). Cost of a batch = length of the tour
+Batching model: a batch may contain any set of at most k orders (default k = 4 orders per batch, --batch-orders); with
+--batch-items Q > 0 an item capacity is used instead (total order lines at most Q). Cost of a batch = length of the tour
 order start station -> all stops of the batch -> packing station, plus the walk back to the order start station (tsp(): exact Held-Karp up to 9 stops, nearest neighbour + 2-opt + or-opt above).
 Set-partitioning model (the "MIP"):   minimize  sum_S c_S x_S   s.t.  sum_{S contains i} x_S = 1 for every order i,  x_S in {0,1}
 over ALL feasible batches S. The model is solved exactly by dynamic programming over subsets of the orders.
@@ -154,7 +154,7 @@ def main():
                 out.append([n, stname, bt, M.num(statistics.mean(x["tour_length"] for x in r)), M.num(statistics.mean(x["optimum"] for x in r)),
                             f"{statistics.mean(x['gap_pct'] for x in r):.1f}%", f"{max(x['gap_pct'] for x in r):.1f}%",
                             f"{sum(1 for x in r if x['gap_pct'] < 1e-6)}/{len(r)}"])
-    M.table(f"Table E1. Batching heuristics vs the exact optimum (set-partitioning model) (item capacity {cap}; total tour length order start -> stops -> packing -> back to order start, steps; "
+    M.table(f"Table E1. Batching heuristics vs the exact optimum (set-partitioning model) ({'at most %d orders per batch' % cfg.batch_orders if cap <= 0 else 'item capacity %d' % cap}; total tour length order start -> stops -> packing -> back to order start, steps; "
             f"{a.instances} instances per size and storage plan)",
             ["Orders", "Storage", "Batching", "Tour length (steps)", "Optimum (steps)", "Mean gap to optimum", "Max gap", "Optimal found"], out,
             "gap = (heuristic - optimum) / optimum, lower = better; 0 means the heuristic found the optimal batching.\n"

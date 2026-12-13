@@ -5,6 +5,7 @@
 # JOBS = number of splits that run in parallel (set it to the number of CPU cores).
 set -e
 JOBS=${JOBS:-4}
+python verify_hand.py               > out_verify.txt          # simulation checked against hand calculations
 python choose_k.py         --jobs $JOBS > out_choose_k.txt          # number of clusters k* (validation orders)
 python lam_validation.py   --jobs $JOBS > out_lam_validation.txt    # pair weight LAM of RL v2 (validation orders)
 python studies20.py        --jobs $JOBS > out_studies20.txt         # Q1, Q2, Q3 (storage, picking, storage x picking)
