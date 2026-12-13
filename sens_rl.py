@@ -8,7 +8,7 @@ FCFS sequence).  Reported: walking distance and makespan, improvement over the f
 against the default setting.
 
 Example:
-    python sens_rl.py --batch-items 0 --batch-orders 4 --level-extra 1,0,2 --splits 20
+    python sens_rl.py --splits 20 --jobs 4
 """
 import argparse
 import csv
@@ -20,7 +20,7 @@ import numpy as np
 import manual_sim as M
 import rl2
 import rl_storage as R1
-import studies20 as S   # noqa: F401  (patches the batching rules, same set-up as studies20.py)
+import studies20 as S   # patches the batching rules, same set-up as studies20.py; S.LAM = validated pair weight
 import wh_sim as W
 
 DEFAULT = dict(alpha=0.1, gamma=0.5, eps0=0.3)
@@ -35,7 +35,8 @@ def main():
     ap.add_argument("--products", default="archive/products.csv")
     ap.add_argument("--splits", type=int, default=20)
     ap.add_argument("--orders", type=int, default=100)
-    ap.add_argument("--lam", type=float, default=6.4)
+    ap.add_argument("--lam", type=float, default=S.LAM)
+    ap.add_argument("--jobs", type=int, default=1, help="splits run in parallel processes")
     M.add_picking_args(ap)
     ap.add_argument("--out", default="sens_rl_runs.csv")
     a = ap.parse_args()
@@ -53,23 +54,30 @@ def main():
             if p not in settings:
                 settings.append(p)
 
-    res = {i: [] for i in range(len(settings))}
-    freq, rows = [], []
-    for sp in range(a.splits):
+    def one_split(sp):
         skus, train, test = ctx.split(a.orders, sp)
         fasg = W.assign_frequency(skus, ctx.slots, train)
         rf = ctx.run("SENS", sp, "frequency", fasg, test)
-        freq.append(rf)
         f, C = rl2.dense_stats(skus, train)
         s0 = np.array([sidx[fasg[x].sec] for x in skus])
+        out, rr = [], []
         for i, p in enumerate(settings):
             s, _, _ = rl2.train_improve(f, C, D, dst, s0, lam=a.lam, seed=sp,
                                         alpha=p["alpha"], gamma=p["gamma"], eps0=p["eps0"])
             r = ctx.run("SENS", sp, "rl_v2", rl2.to_assignment(s, skus, f, secs, slots_of), test)
-            res[i].append(r)
-            rows.append({"split": sp, **p, "walk_m": r["walk_m"], "makespan": r["makespan"],
-                         "freq_walk_m": rf["walk_m"], "freq_makespan": rf["makespan"]})
+            out.append(r)
+            rr.append({"split": sp, **p, "walk_m": r["walk_m"], "makespan": r["makespan"],
+                       "freq_walk_m": rf["walk_m"], "freq_makespan": rf["makespan"]})
         print(f"split {sp} done", flush=True)
+        return rf, out, rr
+
+    res = {i: [] for i in range(len(settings))}
+    freq, rows = [], []
+    for rf, out, rr in M.run_splits(one_split, range(a.splits), a.jobs):
+        freq.append(rf)
+        rows.extend(rr)
+        for i, r in enumerate(out):
+            res[i].append(r)
 
     with open(a.out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))

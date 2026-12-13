@@ -9,8 +9,9 @@ State    : (progress, station, spread)
            station  = backlog of the packing station (steps until it is free): 0, 1-10, 11-30, >30 -> 4 classes
            spread   = 1 if the estimated tours of the remaining orders differ a lot (max - min > 0.5 * mean), else 0
            -> 5 x 4 x 2 = 40 states, 3 actions
-Reward   : at the end of a wave (episode), G = -(tau_mean / tau_mean_FCFS + tau_max / tau_max_FCFS), i.e. the average order
-           completion time and the makespan, each relative to FCFS on the same wave (both count equally).
+Reward   : at the end of a wave (episode), G = -(w * tau_mean / tau_mean_FCFS + (1 - w) * tau_max / tau_max_FCFS), i.e. the
+           average order completion time and the makespan, each relative to FCFS on the same wave; default w = 0.5 (both count
+           equally). The weight w is varied in sens_rlpick.py.
 Update   : first-visit Monte Carlo (default, method="mc"), Q(s, a) <- Q(s, a) + alpha * (G - Q(s, a)) for every (s, a) visited
            in the episode. method="td" (Q-learning with a waiting-cost reward at every decision) is kept as an option; in tests it
            learned more slowly than "mc" (order-time improvement over FCFS 1.0% vs 6.0% after 300 waves on synthetic data).
@@ -77,11 +78,11 @@ class RLPicker:
 
 
 def train(simulate, walk, cfg, slot_of, train_orders, n_orders=100, episodes=300, alpha=0.1, eps0=0.3, eps1=0.02,
-          seed=0, single=True, method="mc"):
+          seed=0, single=True, method="mc", w=0.5):
     """returns a trained RLPicker (epsilon = 0, i.e. greedy). `simulate` is manual_sim.simulate.
     method = "td": Q-learning (SMDP) with a reward at every decision, R = -(time to the next decision) x (unfinished orders) / scale;
                    the rewards of a wave add up to -(sum of the order completion times) / scale, scale = n x tau_mean of FCFS.
-    method = "mc": first-visit Monte Carlo with one return per wave, G = -(tau_mean / tau_mean_FCFS + tau_max / tau_max_FCFS)."""
+    method = "mc": first-visit Monte Carlo with one return per wave, G = -(w * tau_mean / tau_mean_FCFS + (1 - w) * tau_max / tau_max_FCFS)."""
     rng = random.Random(seed)
     agent = RLPicker(seed, method, alpha)
     mc = replace(cfg, batch_items=0, batch_orders=1) if single else cfg
@@ -96,7 +97,7 @@ def train(simulate, walk, cfg, slot_of, train_orders, n_orders=100, episodes=300
             total = n_orders * r["avg_order_time"] / agent.scale          # = sum of completion times / scale
             agent.td_update(None, -(total - agent.cost))                   # rest of the waiting cost after the last decision
         else:
-            G = -(r["avg_order_time"] / ref["avg_order_time"] + r["makespan"] / ref["makespan"])
+            G = -(w * r["avg_order_time"] / ref["avg_order_time"] + (1 - w) * r["makespan"] / ref["makespan"])
             for s, a in dict.fromkeys(agent.visited):
                 agent.Q[s][a] += alpha * (G - agent.Q[s][a])
     agent.eps = 0.0

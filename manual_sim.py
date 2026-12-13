@@ -62,10 +62,10 @@ class MCfg:
     station_base: int = 4        # fixed hand-over time at a station
     station_per_item: int = 1    # sorting time per item (one unit per order line in the Instacart data) at a station
     station_mode: str = "pooled"  # how batches are linked to stations: "pooled" | "dedicated" (see simulate())
-    batch_items: int = 20  # capacity of a batch in ITEMS (order lines): orders are added to a batch while the total number of items fits; 0 = fixed batch_orders orders per batch
+    batch_items: int = 0   # 0 (default) = a batch holds a FIXED NUMBER of orders (batch_orders); > 0 = item capacity (order lines), kept only as an option
     arrival_rate: float = 0.0   # orders per step of a Poisson arrival process; 0 = all orders of the wave are present at time 0 (offline, default)
     window: int = 0             # online only: number of consecutive orders that are batched together; 0 = batch_orders (fixed number of orders per batch)
-    level_extra: tuple = (0, 0, 0)  # extra pick steps per SKU visit by slot level (index = level - 1: level 1 = bottom, 2 = waist height, 3 = top); (0, 0, 0) = the level does not matter (default)
+    level_extra: tuple = (1, 0, 2)  # extra pick steps per SKU visit by slot level (index = level - 1: level 1 = bottom, 2 = waist height, 3 = top); default 1, 0, 2
 
 
 def add_picking_args(ap):
@@ -75,15 +75,15 @@ def add_picking_args(ap):
     ap.add_argument("--station-mode", default="pooled", choices=["pooled", "shared", "dedicated"],
                     help="pooled/shared = one shared batch queue, every picker takes the next batch and delivers it to its packing station | "
                          "dedicated = every batch is fixed to a station beforehand (batch j -> station j mod S)")
-    ap.add_argument("--batch-items", type=int, default=20,
-                    help="capacity of a batch in items (order lines): orders are added while the total fits; 0 = fixed number of orders (--batch-orders)")
-    ap.add_argument("--batch-orders", type=int, default=4, help="number of orders k of a batch when --batch-items 0 (fixed number of orders, as in Tang and Chew 1997)")
+    ap.add_argument("--batch-items", type=int, default=0,
+                    help="0 (default) = a batch holds a fixed number of orders (--batch-orders); > 0 = item capacity of a batch (option only)")
+    ap.add_argument("--batch-orders", type=int, default=4, help="number of orders per batch (default 4; fixed number of orders, as in Tang and Chew 1997)")
     ap.add_argument("--arrival-rate", type=float, default=0.0,
                     help="online mode: orders arrive as a Poisson process with this rate (orders per step); 0 = offline, all orders present at time 0")
     ap.add_argument("--window", type=int, default=0,
                     help="online mode: orders are batched in windows of this many consecutive orders (0 = --batch-orders)")
-    ap.add_argument("--level-extra", default="0,0,0",
-                    help="extra pick steps per SKU visit for level 1,2,3 (1 = bottom, 2 = waist height, 3 = top), e.g. 1,0,2; 0,0,0 = level does not matter")
+    ap.add_argument("--level-extra", default="1,0,2",
+                    help="extra pick steps per SKU visit for level 1,2,3 (1 = bottom, 2 = waist height, 3 = top); default 1,0,2; 0,0,0 = level does not matter")
 
 
 def parse_level_extra(txt):
@@ -98,9 +98,9 @@ def mcfg_from_args(a):
     if a.pickers % a.stations:
         raise SystemExit(f"--pickers ({a.pickers}) must be a multiple of --stations ({a.stations}): same number of pickers per station")
     return MCfg(n_pickers=a.pickers, n_stations=a.stations, station_mode=normalize_station_mode(getattr(a, "station_mode", "pooled")),
-                batch_items=getattr(a, "batch_items", 20), batch_orders=getattr(a, "batch_orders", 4),
+                batch_items=getattr(a, "batch_items", 0), batch_orders=getattr(a, "batch_orders", 4),
                 arrival_rate=getattr(a, "arrival_rate", 0.0), window=getattr(a, "window", 0),
-                level_extra=parse_level_extra(getattr(a, "level_extra", "0,0,0")))
+                level_extra=parse_level_extra(getattr(a, "level_extra", "1,0,2")))
 
 
 # ==========================================================================
@@ -688,32 +688,71 @@ def mean_of(runs, key):
     return statistics.mean(r[key] for r in runs)
 
 
-# ----- choosing the number of clusters k (data mining, TRAIN data only) -----
-K_GRID = [2, 5, 10, 15, 20]   # k values shown in Table 4.3 (effect of the number of clusters)
-K_STAR = 5                   # k* chosen with choose_k.py -> ISI SETELAH LANGKAH 3
+# ----- running the splits in parallel -----
+def run_splits(fn, splits, jobs=1):
+    """fn(split) for every split; jobs > 1 runs the splits in parallel processes (fork, so the global context of the calling
+    script is shared). The results are returned in the order of the splits, so the output does not depend on `jobs`."""
+    splits = list(splits)
+    if jobs <= 1 or len(splits) <= 1:
+        return [fn(sp) for sp in splits]
+    import multiprocessing as mp
+    global _SPLIT_FN
+    _SPLIT_FN = fn                                  # inherited by the forked workers, so fn may also be a nested function
+    with mp.get_context("fork").Pool(min(jobs, len(splits))) as pool:
+        return pool.map(_call_split, splits, chunksize=1)
 
-def select_k(ctx, skus, train, n_val=100, ks=[K_STAR], seed=0):
-    """Choose k WITHOUT looking at the test orders: n_val orders of the TRAIN set are held out as validation orders, the
-    clusters are built on the remaining (fitting) orders for every k, every plan is used to pick the validation orders in
-    the manual simulation (FCFS batching, dynamic assignment, FCFS sequence) and the k with the smallest walking distance
-    is selected.  The final plan is then rebuilt on ALL train orders with this k.   -> (k, {k: walking distance})"""
+
+_SPLIT_FN = None
+
+
+def _call_split(sp):
+    return _SPLIT_FN(sp)
+
+
+# ----- choosing the number of clusters k (data mining, TRAIN data only) -----
+K_GRID = [2, 5, 10, 20, 30]   # k values whose TEST results are shown (Table 4.3); k* itself is chosen with choose_k.py
+K_STAR = 20            # k* chosen with choose_k.py (validation orders, 20 splits, k = 2 ... 30)
+VAL_SHARE = 0.125      # share of the TRAIN orders held out as validation orders (6,000 of 48,000 = 10% of all orders)
+
+
+def train_val_split(train, seed=0, share=VAL_SHARE):
+    """TRAIN orders -> (fit orders, validation orders). The validation orders are used only to choose k and LAM."""
     import random
     idx = list(range(len(train)))
     random.Random(seed).shuffle(idx)
-    val = [train[i] for i in idx[:n_val]]
-    fit = [train[i] for i in idx[n_val:]]
+    n_val = int(round(share * len(train)))
+    return [train[i] for i in idx[n_val:]], [train[i] for i in idx[:n_val]]
+
+
+def val_waves(val, n_orders=100, n_waves=10):
+    """the first n_waves waves of n_orders validation orders"""
+    return [val[w * n_orders:(w + 1) * n_orders] for w in range(min(n_waves, len(val) // n_orders))]
+
+
+def val_walking(ctx, asg, waves):
+    """mean total walking distance (m) of the validation waves picked with plan `asg` (FCFS batching, dynamic, FCFS)."""
+    return statistics.mean(simulate(ctx.walk, ctx.mcfg, asg, w)["walk_m"] for w in waves)
+
+
+def select_k(ctx, skus, train, n_val=100, ks=None, seed=0, n_waves=10):
+    """Choose k WITHOUT looking at the test orders: VAL_SHARE of the TRAIN orders are held out as validation orders, the
+    clusters are built on the remaining (fit) orders for every k, every plan picks n_waves validation waves of n_val orders
+    in the simulation (FCFS batching, dynamic assignment, FCFS sequence) and the k with the shortest mean walking distance
+    is selected.   -> (k, {k: walking distance}, fit orders)"""
+    ks = ks or [K_STAR]
+    if len(ks) == 1:
+        return ks[0], {}, None
+    fit, val = train_val_split(train, seed)
+    waves = val_waves(val, n_val, n_waves)
     ck, f = W.cluster_skus_k(skus, fit, ks)
-    res = {}
-    for k in ks:
-        asg = W.pack_clusters(ck[k], f, ctx.slots)
-        res[k] = simulate(ctx.walk, ctx.mcfg, asg, val)["walk_m"]
-    return min(ks, key=lambda k: (res[k], k)), res
+    res = {k: val_walking(ctx, W.pack_clusters(ck[k], f, ctx.slots), waves) for k in ks}
+    return min(ks, key=lambda k: (res[k], k)), res, (fit, ck)
 
 
 def cluster_plan(ctx, skus, train, k=None, n_val=100):
-    """Cluster (data mining) storage plan. k=None -> k is chosen on validation orders (select_k). -> (assignment, k)"""
-    if k is None:
-        k, _ = select_k(ctx, skus, train, n_val)
+    """Cluster (data mining) storage plan with k = K_STAR (chosen once with choose_k.py on validation orders), built on ALL
+    train orders. -> (assignment, k)"""
+    k = k or K_STAR
     asg, _ = W.assign_cluster_k(skus, ctx.slots, train, k)
     return asg, k
 

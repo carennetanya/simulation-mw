@@ -2,7 +2,7 @@
 """
 combined20.py - what happens when the operational decisions of Q3, Q4 and Q5 are COMBINED?
 
-Setting (fixed): 4 pickers, 1 order start station + 1 packing station (tour: order start -> stops -> packing -> walk back), 1 batch = as many orders as fit into the item capacity (default 20 items), 100 test orders per wave, 1 step = 1 grid cell.
+Setting (fixed): 4 pickers, 1 order start station + 1 packing station (tour: order start -> stops -> packing -> walk back), 1 batch = 4 orders, 100 test orders per wave, 1 step = 1 grid cell.
 Decisions combined: batching (fcfs | optimized) x assignment (dynamic | static) x sequence (fcfs | spt)
 Storage: random (mean of 3 layouts) | cluster (data mining, k chosen on validation orders) | RL v2
 Every number is the mean over all splits (a split = one random train/test partition of the orders).
@@ -40,8 +40,9 @@ def main():
     ap.add_argument("--splits", type=int, default=20)
     ap.add_argument("--orders", type=int, default=100)
     ap.add_argument("--seeds", type=int, default=3)
-    ap.add_argument("--lam", type=float, default=6.4,
+    ap.add_argument("--lam", type=float, default=S.LAM,
                     help="RL v2 pair weight; 6.4 was selected by lam_validation.py (validation orders held out from TRAIN data)")
+    ap.add_argument("--jobs", type=int, default=1, help="splits run in parallel processes")
     M.add_picking_args(ap)
     ap.add_argument("--out", default="combined20_runs.csv")
     a = ap.parse_args()
@@ -54,7 +55,9 @@ def main():
     sidx = {s: k for k, s in enumerate(secs)}
     res = defaultdict(list)
     t_start = time.time()
-    for sp in range(a.splits):
+    def one_split(sp):
+        ctx.runs = []
+        loc = defaultdict(list)
         skus, train, test = ctx.split(a.orders, sp)
         fasg = W.assign_frequency(skus, ctx.slots, train)
         casg, _ = M.cluster_plan(ctx, skus, train, n_val=a.orders)      # k chosen on validation orders from TRAIN
@@ -65,10 +68,18 @@ def main():
         rnd = [W.assign_random(skus, ctx.slots, 1000 + sd) for sd in range(a.seeds)]
         for label, bt, asg_m, sq in CONFIGS:
             kw = dict(batching=bt, assign=asg_m, seq=sq)
-            res[("random", label)].append(S.avg([ctx.run("combined", sp, "random", r, test, **kw) for r in rnd]))
-            res[("cluster", label)].append(ctx.run("combined", sp, "cluster", casg, test, **kw))
-            res[("rl_v2", label)].append(ctx.run("combined", sp, "rl_v2", v2, test, **kw))
+            loc[("random", label)].append(S.avg([ctx.run("combined", sp, "random", r, test, **kw) for r in rnd]))
+            loc[("cluster", label)].append(ctx.run("combined", sp, "cluster", casg, test, **kw))
+            loc[("rl_v2", label)].append(ctx.run("combined", sp, "rl_v2", v2, test, **kw))
         print(f"split {sp + 1}/{a.splits} done ({(time.time() - t_start) / 60:.1f} min)", flush=True)
+        return loc, ctx.runs
+
+    all_runs = []
+    for loc, runs in M.run_splits(one_split, range(a.splits), a.jobs):
+        for key, v in loc.items():
+            res[key].extend(v)
+        all_runs.extend(runs)
+    ctx.runs = all_runs
 
     base_rand = res[("random", CONFIGS[0][0])]
     rows = []

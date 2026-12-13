@@ -40,8 +40,9 @@ def main():
     ap.add_argument("--splits", type=int, default=20)
     ap.add_argument("--orders", type=int, default=100)
     ap.add_argument("--seeds", type=int, default=3, help="random layouts per split")
-    ap.add_argument("--lam", type=float, default=6.4)
+    ap.add_argument("--lam", type=float, default=S.LAM)
     ap.add_argument("--scen", default="0,0,0;1,0,2;2,0,4;2,0,2", help="scenarios of extra steps (level 1,2,3), separated by ;")
+    ap.add_argument("--jobs", type=int, default=1, help="splits run in parallel processes")
     M.add_picking_args(ap)
     ap.add_argument("--out", default="sensitivity_runs.csv")
     a = ap.parse_args()
@@ -54,7 +55,9 @@ def main():
     sidx = {s: k for k, s in enumerate(secs)}
     res = defaultdict(list)
     t_start = time.time()
-    for sp in range(a.splits):
+    def one_split(sp):
+        ctx.runs = []
+        loc = defaultdict(list)
         skus, train, test = ctx.split(a.orders, sp)
         fasg = W.assign_frequency(skus, ctx.slots, train)
         casg, _ = M.cluster_plan(ctx, skus, train, n_val=a.orders)
@@ -68,11 +71,19 @@ def main():
                 def kw():
                     return dict(batching=bt, assign=asg_m, seq=sq, level_extra=sc)
                 key = ("-".join(map(str, sc)), label)
-                res[key + ("random",)].append(S.avg([ctx.run("sens", sp, "random", r, test, **kw()) for r in rnd]))
-                res[key + ("frequency",)].append(ctx.run("sens", sp, "frequency", fasg, test, **kw()))
-                res[key + ("cluster",)].append(ctx.run("sens", sp, "cluster", casg, test, **kw()))
-                res[key + ("rl_v2",)].append(ctx.run("sens", sp, "rl_v2", v2, test, **kw()))
+                loc[key + ("random",)].append(S.avg([ctx.run("sens", sp, "random", r, test, **kw()) for r in rnd]))
+                loc[key + ("frequency",)].append(ctx.run("sens", sp, "frequency", fasg, test, **kw()))
+                loc[key + ("cluster",)].append(ctx.run("sens", sp, "cluster", casg, test, **kw()))
+                loc[key + ("rl_v2",)].append(ctx.run("sens", sp, "rl_v2", v2, test, **kw()))
         print(f"split {sp + 1}/{a.splits} done ({(time.time() - t_start) / 60:.1f} min)", flush=True)
+        return loc, ctx.runs
+
+    all_runs = []
+    for loc, runs in M.run_splits(one_split, range(a.splits), a.jobs):
+        for key, v in loc.items():
+            res[key].extend(v)
+        all_runs.extend(runs)
+    ctx.runs = all_runs
 
     for label, bt, asg_m, sq in CFGS:
         rows = []

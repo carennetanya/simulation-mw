@@ -1,0 +1,35 @@
+split 1 done
+split 0 done
+split 2 done
+split 3 done
+split 4 done
+split 5 done
+split 6 done
+split 7 done
+split 8 done
+split 9 done
+split 10 done
+split 11 done
+split 12 done
+split 13 done
+split 14 done
+split 15 done
+split 16 done
+split 17 done
+split 18 done
+split 19 done
+
+LAM validation - mean walking distance of 10 validation waves of 100 orders, 20 splits
+LAM                    | Walking (m) | Improvement vs frequency
+-----------------------+-------------+-------------------------
+frequency plan (no RL) |       756.7 |                        -
+0                      |       756.7 |               0.0% ± 0.0
+0.4                    |       749.2 |               1.0% ± 0.6
+0.8                    |       731.8 |               3.3% ± 1.1
+1.6                    |       723.8 |               4.3% ± 1.2
+3.2                    |       717.2 |               5.2% ± 0.8
+6.4                    |       721.5 |               4.7% ± 0.9
+12.8                   |       719.3 |               4.9% ± 1.5
+25.6                   |       717.1 |               5.2% ± 0.7
+
+Shortest mean walking distance: LAM = 25.6 (717.1 m). The curve is flat above a certain value, so the SMALLEST LAM within 0.5% of the best is selected: LAM = 3.2 (717.2 m) (5.8 min)

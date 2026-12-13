@@ -1,0 +1,41 @@
+# Warehouse simulation: storage location assignment and order picking
+
+Discrete-event simulation (Python) of a manual picker-to-parts warehouse with 15 racks,
+91 sections, 546 slots (3 rack levels x 2 slots per section), 4 pickers, one order start
+station and one packing station. Order data: Instacart (top 546 products, first 60,000 orders,
+files in `archive/`).
+
+Storage policies: random (baseline), frequency (ABC), data mining (hierarchical clustering
+and K-means on co-purchase), reinforcement learning (RL v1 constructive, RL v2 improvement).
+
+Picking policies:
+- single order picking: one order per tour, orders released by FCFS, SPT or a learned RL rule;
+- batch picking: 4 orders per batch, batches formed by FCFS, similarity, section or an
+  optimized (local search) rule; one route (TSP) per batch.
+
+## Files
+
+| File | Content |
+|---|---|
+| `wh_sim.py` | layout, distances, TSP routing |
+| `manual_sim.py` | event simulation of the pickers, batching, assignment, sequencing, k selection |
+| `instacart_patch.py` | data loading and train/test splits |
+| `kmeans_plan.py` | K-means storage plan |
+| `rl_storage.py`, `rl2.py` | RL v1 and RL v2 storage plans |
+| `rl_pick.py` | RL picking rule (FCFS / SPT / LPT choice) |
+| `studies20.py` | main experiment, 20 splits (Q1 storage, Q2 picking, Q3 storage x picking) |
+| `choose_k.py`, `lam_validation.py` | choice of k and of the pair weight LAM on validation orders |
+| `combined20.py`, `compare_rl.py`, `extra_tables.py` | combined policies and paired t-tests |
+| `sensitivity_level.py`, `sens_rl.py`, `sens_rlpick.py` | sensitivity analyses |
+| `batching_vs_exact.py` | heuristics compared with exact batching / exact TSP |
+| `snapshot.py`, `fig_plans.py`, `visual_manual.py` | figures and animation |
+
+## Running
+
+```bash
+pip install numpy pandas scipy matplotlib
+JOBS=4 bash run_all.sh
+```
+
+`JOBS` is the number of splits run in parallel. Each script writes its tables to `out_*.txt`
+and the raw results per split to `*_runs.csv`.

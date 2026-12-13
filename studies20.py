@@ -3,11 +3,11 @@
 studies20.py - experiments of the report for MANUAL picking, every result is the mean over many splits.
 
 Setting (fixed): P pickers (default 4) walk in the aisles of the real warehouse layout (order start station -> stops ->
-packing station -> walk back), 100 test orders per wave, batch capacity 20 items, 1 step = walking 1 grid cell.
+packing station -> walk back), 100 test orders per wave, 4 orders per batch, 1 step = walking 1 grid cell.
 Structure of the experiments (agreed with the professor): in every experiment ONE decision is varied, the others are fixed.
 
   Q1  STORAGE      which storage plan gives the shortest walking distance?
-                   varied : random, frequency, data mining (hierarchical, k = 5/10/20 and k chosen on validation orders),
+                   varied : random, frequency, data mining (hierarchical, k = 5/10/20 and k* chosen with choose_k.py),
                             K-means (Manhattan distance, k = 5/10/20), RL v1, RL v2
                    fixed  : batch picking with FCFS batching, dynamic assignment, FCFS sequence
   Q2  PICKING      which order picking policy is best?
@@ -122,6 +122,8 @@ def fi(g):
 def mean_key(lst, key):
     return statistics.mean(r[key] for r in lst)
 
+LAM = 3.2      # pair weight of RL v2, chosen with lam_validation.py
+
 # storage plans and picking policies of the experiments
 ST = {"random": "Random", "frequency": "Frequency", "cluster": "Data mining (k validated)", "rl_v1": "RL v1", "rl_v2": "RL v2"}
 PICK = {                                                       # picking policy -> keyword arguments of ctx.run
@@ -146,6 +148,77 @@ def imp_cols(base, r, keys=("walk_m", "makespan", "avg_order_time")):
     return out
 
 
+G = {}
+
+
+def one_split(sp):
+    """all plans and simulations of one split (runs in its own process when --jobs > 1)."""
+    ctx, a = G["ctx"], G["a"]
+    secs, slots_of, D, dst, sidx = G["tables"]
+    KS = M.K_GRID
+    ctx.runs = []
+    t0 = time.time()
+    skus, train, test = ctx.split(a.orders, sp)
+    fasg = W.assign_frequency(skus, ctx.slots, train)
+    ck, fq = W.cluster_skus_k(skus, train, sorted(set(KS) | {M.K_STAR}))
+    cl = {k: W.pack_clusters(ck[k], fq, ctx.slots) for k in KS}
+    km = {k: W.pack_clusters(kmeans_clusters(skus, train, k, sp), fq, ctx.slots) for k in KS}   # k-means (Manhattan) comparison
+    k_sel = M.K_STAR                                             # k* chosen once with choose_k.py on validation orders
+    csel = W.pack_clusters(ck[k_sel], fq, ctx.slots)
+    t = time.time()
+    v1, _, _ = R1.train_rl(skus, train, ctx, episodes=a.v1_episodes, seed=sp, verbose=False)
+    t_v1 = time.time() - t
+    t = time.time()
+    f, C = rl2.dense_stats(skus, train)
+    s0 = np.array([sidx[fasg[x].sec] for x in skus])
+    s, _, _ = rl2.train_improve(f, C, D, dst, s0, lam=a.lam, seed=sp)
+    v2 = rl2.to_assignment(s, skus, f, secs, slots_of)
+    t_v2 = time.time() - t
+    rnd = [W.assign_random(skus, ctx.slots, 1000 + sd) for sd in range(a.seeds)]
+    plans = {"frequency": fasg, "cluster": csel, "rl_v1": v1, "rl_v2": v2}
+    agents, t_pick = {}, []                          # RL picking policy, trained per storage plan on the TRAIN orders of this split
+
+    def kw_for(pk, key, asg):
+        kw = dict(PICK[pk])
+        if kw.get("seq") == "rl":
+            if key not in agents:
+                tt = time.time()
+                agents[key] = RP.train(M.simulate, ctx.walk, ctx.mcfg, asg, train, n_orders=a.orders,
+                                       episodes=a.rl_pick_episodes, seed=sp)
+                t_pick.append(time.time() - tt)
+            kw["chooser"] = agents[key]
+        return kw
+    t1 = time.time()
+    Q1, Q2, Q2AS, Q3 = {}, {}, {}, {}
+    # ---- Q1 : storage plans (batch picking: FCFS batching, dynamic assignment, FCFS sequence)
+    Q1["random"] = avg([ctx.run("Q1", sp, "random", r, test) for r in rnd])
+    Q1["frequency"] = ctx.run("Q1", sp, "frequency", fasg, test)
+    for k in KS:
+        Q1[f"k{k}"] = ctx.run("Q1", sp, f"cluster_k{k}", cl[k], test)
+        Q1[f"km{k}"] = ctx.run("Q1", sp, f"kmeans_k{k}", km[k], test)
+    Q1["cluster"] = ctx.run("Q1", sp, "cluster", csel, test)
+    Q1["rl_v1"] = ctx.run("Q1", sp, "rl_v1", v1, test)
+    Q1["rl_v2"] = ctx.run("Q1", sp, "rl_v2", v2, test)
+    # ---- Q2 : picking policies (storage fixed: frequency)
+    for pk in PICK:
+        Q2[pk] = ctx.run("Q2", sp, "frequency", fasg, test, **kw_for(pk, "frequency", fasg))
+    policy = agents["frequency"].policy_table() if sp == 0 else None
+    for asg_m, sq in COMBO:
+        Q2AS[(asg_m, sq)] = ctx.run("Q2c", sp, "frequency", fasg, test, batching="fcfs", assign=asg_m, seq=sq)
+    # ---- Q3 : storage x picking matrix
+    for pk in PICK:
+        Q3[("random", pk)] = avg([ctx.run("Q3", sp, "random", r, test, **kw_for(pk, f"random{j}", r)) for j, r in enumerate(rnd)])
+        for name, asg in plans.items():
+            Q3[(name, pk)] = ctx.run("Q3", sp, name, asg, test, **kw_for(pk, name, asg))
+    times = dict(rl_v1=t_v1, rl_v2=t_v2, rl_pick=statistics.mean(t_pick))
+    print(f"split {sp + 1}/{a.splits} done  (plans {t1 - t0:.0f}s, simulations {time.time() - t1:.0f}s; "
+          f"training RL v1 {t_v1:.0f}s, RL v2 {t_v2:.0f}s, RL picking {times['rl_pick']:.0f}s per plan)", flush=True)
+    return dict(Q1=Q1, Q2=Q2, Q2AS=Q2AS, Q3=Q3, k=k_sel, policy=policy, runs=ctx.runs, times=times)
+
+
+COMBO = [(x, y) for x in ("dynamic", "static", "balanced") for y in ("fcfs", "spt")]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default="archive/order_products__train.csv")
@@ -153,10 +226,11 @@ def main():
     ap.add_argument("--splits", type=int, default=20)
     ap.add_argument("--orders", type=int, default=100)
     ap.add_argument("--seeds", type=int, default=3, help="random layouts per split")
-    ap.add_argument("--lam", type=float, default=6.4,
-                    help="RL v2 pair weight; 6.4 was selected by lam_validation.py (validation orders held out from TRAIN data)")
+    ap.add_argument("--lam", type=float, default=LAM,
+                    help="RL v2 pair weight, chosen with lam_validation.py (validation orders held out from TRAIN data)")
     ap.add_argument("--v1-episodes", type=int, default=4000)
     ap.add_argument("--rl-pick-episodes", type=int, default=300, help="training waves of the RL picking policy (single order picking)")
+    ap.add_argument("--jobs", type=int, default=1, help="splits run in parallel processes")
     M.add_picking_args(ap)
     ap.add_argument("--out", default="studies20_runs.csv")
     a = ap.parse_args()
@@ -165,74 +239,28 @@ def main():
     ctx = M.Ctx(data, M.mcfg_from_args(a), SimpleNamespace(split_seed=0))
     _WALK["w"] = ctx.walk
     secs, slots_of, D, dst, cap = R1.section_tables(ctx)
-    print("LAYOUT: 15 racks R1-R15 (R1-R13 horizontal, R14/R15 vertical along the side walls), 91 sections = 546 slots = 546 SKUs; tour: ORDER START station -> pick stops -> PACKING station -> walk back to the order start station", flush=True)
-    sidx = {s: k for k, s in enumerate(secs)}
-    print(f"SKU={len(ctx.slots)} slots | pickers={ctx.mcfg.n_pickers} stations={ctx.mcfg.n_stations} "
-          f"batch capacity={ctx.mcfg.batch_items} items | splits={a.splits} | test orders per wave={a.orders} | "
-          f"extra pick steps per level={ctx.mcfg.level_extra} | k grid={M.K_GRID}", flush=True)
+    G.update(ctx=ctx, a=a, tables=(secs, slots_of, D, dst, {s: k for k, s in enumerate(secs)}))
+    print("LAYOUT: 15 racks R1-R15, 91 sections x 6 slots (3 levels x 2) = 546 slots = 546 SKUs; tour: ORDER START station -> "
+          "pick stops -> PACKING station -> walk back to the order start station", flush=True)
+    print(f"SKU={len(ctx.slots)} slots | pickers={ctx.mcfg.n_pickers} stations={ctx.mcfg.n_stations} | "
+          f"batch = {ctx.mcfg.batch_orders} orders | splits={a.splits} | test orders per wave={a.orders} | "
+          f"extra pick steps per level={ctx.mcfg.level_extra} | k*={M.K_STAR}, k grid={M.K_GRID} | LAM={a.lam}", flush=True)
 
-    KS = M.K_GRID                                  # Q1: number of clusters k (5, 10, 20)
+    KS = M.K_GRID
     BATCH = ["batch-fcfs", "batch-similarity", "batch-section", "batch-optimized"]
-    COMBO = [(x, y) for x in ("dynamic", "static", "balanced") for y in ("fcfs", "spt")]
     Q1, Q2, Q2AS, Q3 = (defaultdict(list) for _ in range(4))
-    kchosen = []
-    policy_split0 = None
     t_start = time.time()
-    for sp in range(a.splits):
-        t0 = time.time()
-        skus, train, test = ctx.split(a.orders, sp)
-        fasg = W.assign_frequency(skus, ctx.slots, train)
-        ck, fq = W.cluster_skus_k(skus, train, KS)
-        cl = {k: W.pack_clusters(ck[k], fq, ctx.slots) for k in KS}
-        km = {k: W.pack_clusters(kmeans_clusters(skus, train, k, sp), fq, ctx.slots) for k in KS}   # k-means (Manhattan) comparison
-        k_sel, _ = M.select_k(ctx, skus, train, a.orders)          # k of the 'cluster' plan: chosen on validation orders (TRAIN only)
-        kchosen.append(k_sel)
-        csel, _ = W.assign_cluster_k(skus, ctx.slots, train, k_sel)
-        v1, _, _ = R1.train_rl(skus, train, ctx, episodes=a.v1_episodes, seed=sp, verbose=False)
-        f, C = rl2.dense_stats(skus, train)
-        s0 = np.array([sidx[fasg[x].sec] for x in skus])
-        s, _, _ = rl2.train_improve(f, C, D, dst, s0, lam=a.lam, seed=sp)
-        v2 = rl2.to_assignment(s, skus, f, secs, slots_of)
-        rnd = [W.assign_random(skus, ctx.slots, 1000 + sd) for sd in range(a.seeds)]
-        plans = {"frequency": fasg, "cluster": csel, "rl_v1": v1, "rl_v2": v2}
-        agents = {}                                  # RL picking policy, trained per storage plan on the TRAIN orders of this split
-
-        def kw_for(pk, key, asg):
-            kw = dict(PICK[pk])
-            if kw.get("seq") == "rl":
-                if key not in agents:
-                    agents[key] = RP.train(M.simulate, ctx.walk, ctx.mcfg, asg, train, n_orders=a.orders,
-                                           episodes=a.rl_pick_episodes, seed=sp)
-                kw["chooser"] = agents[key]
-            return kw
-        t1 = time.time()
-
-        # ---- Q1 : storage plans (batch picking: FCFS batching, dynamic assignment, FCFS sequence)
-        Q1["random"].append(avg([ctx.run("Q1", sp, "random", r, test) for r in rnd]))
-        Q1["frequency"].append(ctx.run("Q1", sp, "frequency", fasg, test))
-        for k in KS:
-            Q1[f"k{k}"].append(ctx.run("Q1", sp, f"cluster_k{k}", cl[k], test))
-        for k in KS:
-            Q1[f"km{k}"].append(ctx.run("Q1", sp, f"kmeans_k{k}", km[k], test))
-        Q1["cluster"].append(ctx.run("Q1", sp, "cluster", csel, test))
-        Q1["rl_v1"].append(ctx.run("Q1", sp, "rl_v1", v1, test))
-        Q1["rl_v2"].append(ctx.run("Q1", sp, "rl_v2", v2, test))
-
-        # ---- Q2 : picking policies (storage fixed: frequency)
-        for pk in PICK:
-            Q2[pk].append(ctx.run("Q2", sp, "frequency", fasg, test, **kw_for(pk, "frequency", fasg)))
-        if sp == 0:
-            policy_split0 = agents["frequency"].policy_table()
-        for asg_m, sq in COMBO:
-            Q2AS[(asg_m, sq)].append(ctx.run("Q2c", sp, "frequency", fasg, test, batching="fcfs", assign=asg_m, seq=sq))
-
-        # ---- Q3 : storage x picking matrix
-        for pk in PICK:
-            Q3[("random", pk)].append(avg([ctx.run("Q3", sp, "random", r, test, **kw_for(pk, f"random{j}", r)) for j, r in enumerate(rnd)]))
-            for name, asg in plans.items():
-                Q3[(name, pk)].append(ctx.run("Q3", sp, name, asg, test, **kw_for(pk, name, asg)))
-        print(f"split {sp + 1}/{a.splits} done  (plans {t1 - t0:.0f}s, simulations {time.time() - t1:.0f}s, "
-              f"total {(time.time() - t_start) / 60:.1f} min)", flush=True)
+    res = M.run_splits(one_split, range(a.splits), a.jobs)
+    kchosen = [r["k"] for r in res]
+    policy_split0 = res[0]["policy"]
+    for r in res:
+        for D_, src in ((Q1, "Q1"), (Q2, "Q2"), (Q2AS, "Q2AS"), (Q3, "Q3")):
+            for key, v in r[src].items():
+                D_[key].append(v)
+    ctx.runs = [x for r in res for x in r["runs"]]
+    print("\nTraining time per split (s, mean ± sd over the splits): " + ", ".join(
+        f"{k} {statistics.mean(r['times'][k] for r in res):.1f} ± {statistics.pstdev([r['times'][k] for r in res]):.1f}"
+        for k in ("rl_v1", "rl_v2", "rl_pick")))
 
     # ------------------------------ Table Q1
     rows = []
@@ -270,10 +298,10 @@ def main():
             head + imp_head("single FCFS"), [q2_row(pk, "single-fcfs") for pk in ("single-fcfs", "single-spt", "single-rl")],
             "single order picking = every order is picked in its own tour (no batching) | FCFS = orders in arrival sequence | "
             "SPT = order with the shortest estimated TSP tour first | RL = learned policy that chooses FCFS, SPT or LPT at every decision (rl_pick.py).")
-    M.table(f"Table Q2b. Batch picking (capacity {ctx.mcfg.batch_items} items) - frequency storage, dynamic assignment, FCFS sequence, "
+    M.table(f"Table Q2b. Batch picking ({ctx.mcfg.batch_orders} orders per batch) - frequency storage, dynamic assignment, FCFS sequence, "
             f"{a.orders} orders, {a.splits} splits",
             head + imp_head("batch FCFS"), [q2_row(pk, "batch-fcfs") for pk in BATCH],
-            "fcfs = consecutive orders until the capacity is reached | similarity = Jaccard similarity of SKUs | "
+            "fcfs = consecutive orders in arrival sequence | similarity = Jaccard similarity of SKUs | "
             "section = Jaccard similarity of the pick stops\n"
             "optimized = section batches improved by swapping orders between batches while the estimated tour gets shorter.")
     rows = [[PICK_LABEL[pk], M.num(mean_key(Q2[pk], "walk_m")), M.num(mean_key(Q2[pk], "makespan")),
