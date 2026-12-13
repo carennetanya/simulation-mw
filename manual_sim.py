@@ -689,10 +689,10 @@ def mean_of(runs, key):
 
 
 # ----- choosing the number of clusters k (data mining, TRAIN data only) -----
-K_GRID = [5, 10, 20]       # candidate numbers of clusters; kept small (at most 20 clusters for 546 SKUs), as agreed with the professor
+K_GRID = [2, 5, 10, 15, 20]   # k values shown in Table 4.3 (effect of the number of clusters)
+K_STAR = 5                   # k* chosen with choose_k.py -> ISI SETELAH LANGKAH 3
 
-
-def select_k(ctx, skus, train, n_val=100, ks=K_GRID, seed=0):
+def select_k(ctx, skus, train, n_val=100, ks=[K_STAR], seed=0):
     """Choose k WITHOUT looking at the test orders: n_val orders of the TRAIN set are held out as validation orders, the
     clusters are built on the remaining (fitting) orders for every k, every plan is used to pick the validation orders in
     the manual simulation (FCFS batching, dynamic assignment, FCFS sequence) and the k with the smallest walking distance

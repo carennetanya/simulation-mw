@@ -40,7 +40,7 @@ def tour_len(walk, cells):
     return M.route_total(walk, walk.start, order, stp) + walk.d[(stp, walk.start)]
 
 
-def optimum(walk, order_cells, items, cap):
+def optimum(walk, order_cells, items, cap, max_orders=0):
     """exact optimum of the item-capacity batching: set partitioning over ALL feasible batches, solved by dynamic programming
     over subsets (the lowest order that is not yet batched must be in the next batch).
     -> (optimum, LB) where LB is the optimum of the LP relaxation over the same feasible batches."""
@@ -51,7 +51,9 @@ def optimum(walk, order_cells, items, cap):
     for r in range(1, n + 1):
         feas_any = False
         for S_ in itertools.combinations(range(n), r):
-            if r > 1 and sum(items[i] for i in S_) > cap:
+            if r > 1 and cap > 0 and sum(items[i] for i in S_) > cap:
+                continue
+            if r > 1 and cap <= 0 and r > max_orders:      # fixed number of orders per batch (--batch-items 0)
                 continue
             feas_any = True
             cells = frozenset().union(*[order_cells[i] for i in S_])
@@ -137,7 +139,7 @@ def main():
                 asg = casg if stname == "cluster" else W.assign_random(skus, ctx.slots, 1000 + inst)
                 cells = [frozenset(asg[s].access for s in o) for o in ords]
                 items = [len(set(o)) for o in ords]
-                opt, lb = optimum(walk, cells, items, cap)
+                opt, lb = optimum(walk, cells, items, cap, cfg.batch_orders)
                 for bt in ("fcfs", "similarity", "section", "optimized"):
                     groups = M.make_batches(ords, asg, cfg.batch_orders, bt, cap=cap)
                     tot = sum(tour_len(walk, frozenset().union(*[cells[i] for i in g])) for g in groups)
