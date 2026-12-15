@@ -3,7 +3,7 @@
 fig_plans.py - figures of the report drawn from the simulation (top view, split 0, the same 100 test orders):
   fig_plans.png   : where every storage plan puts the SKUs (section colour = most frequent SKU class in the section)
   fig_traffic.png : how often the pickers walk over every aisle cell under every plan (batch picking, FCFS batching)
-  fig_k.png       : choice of the number of clusters k (from choose_k_runs.csv) and of LAM (from lam_validation_runs.csv)
+  fig_k.png       : choice of the number of clusters k (from choose_k_runs.csv) and of the co-purchase weight lambda of RL v2 (from lam_validation_runs.csv)
 
 Example:
     python fig_plans.py
@@ -86,7 +86,7 @@ def main():
         traffic[m] = V.traffic_counts(tl)
     vmax = max(max(t.values()) for t in traffic.values())
 
-    for fname, with_traffic in (("fig_plans.png", False), ("fig_traffic.png", True)):
+    for fname, with_traffic in (("figures/fig_plans.png", False), ("figures/fig_traffic.png", True)):
         fig, axs = plt.subplots(2, 3, figsize=(13, 9))
         for ax, (m, title) in zip(axs.flat, NAMES):
             cls = defaultdict(lambda: 4)
@@ -110,41 +110,47 @@ def main():
         plt.close(fig)
         print("written", fname)
 
-    # ---- choice of k and LAM
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.2))
-    rows = list(csv.DictReader(open("choose_k_runs.csv")))
+    # ---- choice of k and lambda
+    fig, (a1, a3, a2) = plt.subplots(1, 3, figsize=(15, 4.3))
+    rows = list(csv.DictReader(open("results/csv/choose_k_runs.csv")))
+    lrows = list(csv.DictReader(open("results/csv/lam_validation_runs.csv")))
+    fr = statistics.mean(float(r["val_walking"]) for r in lrows if r["plan"] == "frequency")
     ks = sorted({int(r["k"]) for r in rows})
     wv = [statistics.mean(float(r["val_walking"]) for r in rows if int(r["k"]) == k) for k in ks]
-    sv = [statistics.mean(float(r["silhouette"]) for r in rows if int(r["k"]) == k) for k in ks]
-    a1.plot(ks, wv, "o-", color="#1f77b4", label="walking distance (validation)")
+    iv = [statistics.mean(float(r["copurchase_inside_pct"]) for r in rows if int(r["k"]) == k) for k in ks]
+    gv = [statistics.mean(float(r["largest"]) for r in rows if int(r["k"]) == k) for k in ks]
+    ksel = M.K_STAR
+    a1.plot(ks, wv, "o-", color="#1f77b4", label="data mining (hierarchical)")
+    a1.axhline(fr, ls="--", color="grey", label="frequency-based plan")
+    a1.axvline(ksel, ls=":", color="k")
+    a1.text(ksel, max(wv), f" k* = {ksel}", va="top")
     a1.set_xlabel("number of clusters k")
     a1.set_ylabel("mean walking distance of a validation wave (m)")
-    kb = ks[int(np.argmin(wv))]
-    a1.axvline(kb, ls=":", color="k")
-    a1.text(kb, max(wv), f" k* = {kb}", va="top")
-    b1 = a1.twinx()
-    b1.plot(ks, sv, "s--", color="#d62728", label="silhouette coefficient")
-    b1.set_ylabel("silhouette coefficient", color="#d62728")
-    b1.set_ylim(-0.05, 0.25)
-    a1.set_title("(a) Number of clusters k (20 splits, 10 validation waves each)", fontsize=10)
-    h1, l1 = a1.get_legend_handles_labels()
-    h2, l2 = b1.get_legend_handles_labels()
-    a1.legend(h1 + h2, l1 + l2, fontsize=8, loc="center right")
-    rows = list(csv.DictReader(open("lam_validation_runs.csv")))
-    fr = statistics.mean(float(r["val_walking"]) for r in rows if r["plan"] == "frequency")
-    lams = sorted({float(r["lam"]) for r in rows if r["plan"] == "rl_v2"})
-    lv = [statistics.mean(float(r["val_walking"]) for r in rows if r["plan"] == "rl_v2" and float(r["lam"]) == l) for l in lams]
+    a1.set_title("(a) Walking distance (20 splits, 10 validation waves)", fontsize=10)
+    a1.legend(fontsize=8, loc="lower left")
+    a3.plot(ks, iv, "o-", color="#d62728", label="co-purchases inside a cluster (%)")
+    a3.axvline(ksel, ls=":", color="k")
+    a3.set_xlabel("number of clusters k")
+    a3.set_ylabel("co-purchases inside a cluster (%)", color="#d62728")
+    b3 = a3.twinx()
+    b3.plot(ks, gv, "s--", color="#9467bd", label="size of the largest cluster (SKUs)")
+    b3.set_ylabel("size of the largest cluster (SKUs)", color="#9467bd")
+    a3.set_title("(b) Structure of the clusters (fit orders)", fontsize=10)
+    h1, l1 = a3.get_legend_handles_labels(); h2, l2 = b3.get_legend_handles_labels()
+    a3.legend(h1 + h2, l1 + l2, fontsize=8, loc="upper right")
+    lams = sorted({float(r["lam"]) for r in lrows if r["plan"] == "rl_v2"})
+    lv = [statistics.mean(float(r["val_walking"]) for r in lrows if r["plan"] == "rl_v2" and float(r["lam"]) == l) for l in lams]
     xs = list(range(len(lams)))
     a2.plot(xs, lv, "o-", color="#2ca02c", label="RL v2")
     a2.axhline(fr, ls="--", color="grey", label="frequency-based plan")
     a2.set_xticks(xs, [f"{l:g}" for l in lams])
-    a2.set_xlabel("pair weight LAM")
+    a2.set_xlabel("co-purchase weight \u03bb")
     a2.set_ylabel("mean walking distance of a validation wave (m)")
-    a2.set_title("(b) Pair weight LAM of RL v2 (20 splits, 10 validation waves each)", fontsize=10)
+    a2.set_title("(c) Co-purchase weight \u03bb of RL v2", fontsize=10)
     a2.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig("fig_k_lam.png", dpi=200)
-    print("written fig_k_lam.png")
+    fig.savefig("figures/fig_k_lam.png", dpi=200)
+    print("written figures/fig_k_lam.png")
 
 
 if __name__ == "__main__":

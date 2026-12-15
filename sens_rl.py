@@ -38,7 +38,7 @@ def main():
     ap.add_argument("--lam", type=float, default=S.LAM)
     ap.add_argument("--jobs", type=int, default=1, help="splits run in parallel processes")
     M.add_picking_args(ap)
-    ap.add_argument("--out", default="sens_rl_runs.csv")
+    ap.add_argument("--out", default="results/csv/sens_rl_runs.csv")
     a = ap.parse_args()
     a.synthetic, a.split_seed = False, 0
     data = M.load_data(a)

@@ -661,7 +661,7 @@ def pack_clusters(clusters, f, slots):
       2. the members of a cluster are sorted by frequency, highest first;
       3. a cluster goes into the NEAREST section (sections are ordered by walking distance to the nearest station)
          that still has room for ALL its members (first-fit); the members fill the free slots of that section in order
-         (level 1 / basket 1 first - level and basket do not influence the walking distance in this model);
+         (in the order of `slots`: level 2, then level 1, then level 3 of a section - the level does not change the walking distance);
       4. a cluster that fits in no single section (larger than a section, or only fragments are left) is split:
          its members fill the free slots of the nearest sections one after the other."""
     clusters = sorted(clusters, key=lambda c: (-sum(f[s] for s in c) / len(c), -len(c), c[0]))

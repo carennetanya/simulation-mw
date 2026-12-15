@@ -1,4 +1,0 @@
-written fig_plans.png
-written fig_traffic.png
-written fig_k_lam.png
-written fig_snapshot.png: makespan 1393, walking 781.2 m

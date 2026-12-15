@@ -76,8 +76,8 @@ def header(first):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--studies", default="studies20_runs.csv")
-    ap.add_argument("--combined", default="combined20_runs.csv")
+    ap.add_argument("--studies", default="results/csv/studies20_runs.csv")
+    ap.add_argument("--combined", default="results/csv/combined20_runs.csv")
     a = ap.parse_args()
     S = load(a.studies)
     C = load(a.combined)

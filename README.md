@@ -24,7 +24,7 @@ Picking policies:
 | `rl_storage.py`, `rl2.py` | RL v1 and RL v2 storage plans |
 | `rl_pick.py` | RL picking rule (FCFS / SPT / LPT choice) |
 | `studies20.py` | main experiment, 20 splits (Q1 storage, Q2 picking, Q3 storage x picking) |
-| `choose_k.py`, `lam_validation.py` | choice of k and of the pair weight LAM on validation orders |
+| `choose_k.py`, `lam_validation.py` | choice of the number of clusters k (k* = 5) and of the co-purchase weight LAM of RL v2 (3.2) |
 | `combined20.py`, `compare_rl.py`, `extra_tables.py` | combined policies and paired t-tests |
 | `sensitivity_level.py`, `sens_rl.py`, `sens_rlpick.py` | sensitivity analyses |
 | `batching_vs_exact.py` | heuristics compared with exact batching / exact TSP |
@@ -38,5 +38,16 @@ pip install numpy scipy matplotlib
 JOBS=4 bash run_all.sh
 ```
 
-`JOBS` is the number of splits run in parallel. Each script writes its tables to `out_*.txt`
-and the raw results per split to `*_runs.csv`.
+`JOBS` is the number of splits run in parallel. Each script writes its tables to
+`results/txt/out_*.txt` and the raw results per split to `results/csv/*_runs.csv`.
+
+## Folders
+
+| Folder | Content |
+|---|---|
+| `archive/` | Instacart data (`order_products__train.csv`, `products.csv`) |
+| `results/csv/` | raw results, one row per split / policy (`*_runs.csv`, `batching_vs_exact.csv`) |
+| `results/txt/` | printed tables of every script (`out_*.txt`), the source of the tables in the report |
+| `figures/` | figures of the report (`fig_*.png`) |
+| `report/` | the report (Word and PDF) |
+| root | Python scripts and `run_all.sh` |

@@ -711,7 +711,7 @@ def _call_split(sp):
 
 # ----- choosing the number of clusters k (data mining, TRAIN data only) -----
 K_GRID = [2, 5, 10, 20, 30]   # k values whose TEST results are shown (Table 4.3); k* itself is chosen with choose_k.py
-K_STAR = 20            # k* chosen with choose_k.py (validation orders, 20 splits, k = 2 ... 30)
+K_STAR = 5             # k* chosen with choose_k.py (validation orders and cluster structure, 20 splits, k = 2 ... 30)
 VAL_SHARE = 0.125      # share of the TRAIN orders held out as validation orders (6,000 of 48,000 = 10% of all orders)
 
 

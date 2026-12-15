@@ -232,7 +232,7 @@ def main():
     ap.add_argument("--rl-pick-episodes", type=int, default=300, help="training waves of the RL picking policy (single order picking)")
     ap.add_argument("--jobs", type=int, default=1, help="splits run in parallel processes")
     M.add_picking_args(ap)
-    ap.add_argument("--out", default="studies20_runs.csv")
+    ap.add_argument("--out", default="results/csv/studies20_runs.csv")
     a = ap.parse_args()
     a.synthetic, a.split_seed = False, 0
     data = M.load_data(a)

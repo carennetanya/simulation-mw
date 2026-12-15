@@ -44,7 +44,7 @@ def main():
     ap.add_argument("--scen", default="0,0,0;1,0,2;2,0,4;2,0,2", help="scenarios of extra steps (level 1,2,3), separated by ;")
     ap.add_argument("--jobs", type=int, default=1, help="splits run in parallel processes")
     M.add_picking_args(ap)
-    ap.add_argument("--out", default="sensitivity_runs.csv")
+    ap.add_argument("--out", default="results/csv/sensitivity_runs.csv")
     a = ap.parse_args()
     a.synthetic, a.split_seed = False, 0
     scen = [tuple(int(x) for x in s.split(",")) for s in a.scen.split(";")]

@@ -41,7 +41,7 @@ def main():
     ap.add_argument("--orders", type=int, default=100)
     ap.add_argument("--time", type=int, default=300, help="time step shown in the top view")
     M.add_picking_args(ap)
-    ap.add_argument("--out", default="fig_snapshot.png")
+    ap.add_argument("--out", default="figures/fig_snapshot.png")
     a = ap.parse_args()
     a.synthetic = False
     mc = M.mcfg_from_args(a)

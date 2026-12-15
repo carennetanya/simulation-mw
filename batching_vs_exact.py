@@ -121,7 +121,7 @@ def main():
     ap.add_argument("--instances", type=int, default=10)
     ap.add_argument("--tsp-batches", type=int, default=40)
     M.add_picking_args(ap)
-    ap.add_argument("--out", default="batching_vs_exact.csv")
+    ap.add_argument("--out", default="results/csv/batching_vs_exact.csv")
     a = ap.parse_args()
     a.synthetic, a.split_seed = False, 0
     ctx = M.Ctx(M.load_data(a), M.mcfg_from_args(a), SimpleNamespace(split_seed=0))

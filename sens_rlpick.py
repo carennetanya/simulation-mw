@@ -34,7 +34,7 @@ def main():
     ap.add_argument("--orders", type=int, default=100)
     ap.add_argument("--jobs", type=int, default=1, help="splits run in parallel processes")
     M.add_picking_args(ap)
-    ap.add_argument("--out", default="sens_rlpick_runs.csv")
+    ap.add_argument("--out", default="results/csv/sens_rlpick_runs.csv")
     a = ap.parse_args()
     a.synthetic, a.split_seed = False, 0
     ctx = M.Ctx(M.load_data(a), M.mcfg_from_args(a), SimpleNamespace(split_seed=0))

@@ -57,7 +57,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--tol", type=float, default=0.5, help="tolerance (%%) for choosing the smallest LAM that is as good as the best")
     M.add_picking_args(ap)
-    ap.add_argument("--out", default="lam_validation_runs.csv")
+    ap.add_argument("--out", default="results/csv/lam_validation_runs.csv")
     a = ap.parse_args()
     a.synthetic, a.split_seed = False, 0
     a.lam_list = [float(x) for x in a.lams.split(",")]
