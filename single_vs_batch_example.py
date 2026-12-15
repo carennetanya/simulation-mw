@@ -99,6 +99,17 @@ def main():
     print(f"  batch 1: orders {', '.join(str(o + 1) for o in orders)}, {len(batch['skus'])} SKUs, {len(batch['route'])} pick stops "
           f"(SKUs of different orders in the same section share a stop), picker {batch['picker'] + 1}")
     print(f"  total: 1 tour, {Lb:.1f} m + 1 walk back {back:.1f} m = {Lb + back:.1f} m")
+    # detail: every order line with its location and the position of its stop in the single tour and in the batch tour
+    loc = {q["sec"]: f"{q['rack']}-{q['k'] + 1}" for q in lay.sections}
+    stop_no = lambda e: {c: i + 1 for i, c in enumerate(e["route"])}
+    bno = stop_no(batch)
+    print("\nDETAIL (location = rack-section, level 1-3; stop = position of the pick stop in the tour)")
+    print(f"{'Order':>5}  {'SKU (product name)':<42} {'Location':>8} {'Level':>5} {'Stop single':>11} {'Stop batch':>10}")
+    for i, o in enumerate(orders):
+        sno = stop_no(singles[i])
+        for s_ in sorted(test[o], key=lambda x: (sno[asg[x].access], x)):
+            sl = asg[s_]
+            print(f"{o + 1:>5}  {s_[:42]:<42} {loc[sl.sec]:>8} {sl.level:>5} {sno[sl.access]:>11} {bno[sl.access]:>10}")
     saving = 1 - (Lb + back) / (tot_s + 4 * back)
     print(f"\nBatch picking walks {saving:.1%} less for these four orders.")
 

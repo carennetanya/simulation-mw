@@ -12,5 +12,28 @@ BATCH PICKING (FCFS batching, 4 orders per batch): one tour for the four orders
   batch 1: orders 1, 2, 3, 4, 19 SKUs, 13 pick stops (SKUs of different orders in the same section share a stop), picker 1
   total: 1 tour, 23.7 m + 1 walk back 4.8 m = 28.5 m
 
+DETAIL (location = rack-section, level 1-3; stop = position of the pick stop in the tour)
+Order  SKU (product name)                         Location Level Stop single Stop batch
+    1  Granny Smith Apples                           R14-3     2           1          3
+    1  Bag of Organic Bananas                         R1-5     2           2         12
+    2  Organic Spring Mix                            R14-3     2           1          3
+    2  Hass Avocados                                 R14-1     1           2          2
+    2  Bag of Organic Bananas                         R1-5     2           3         12
+    3  Organic Garlic                                 R1-1     1           1          1
+    3  Organic Grape Tomatoes                         R1-1     3           1          1
+    3  Organic Granny Smith Apple                    R14-1     1           2          2
+    3  Organic Red Bell Pepper                       R14-1     2           2          2
+    3  Organic White Onions                          R14-4     3           3          6
+    3  Organic Basil                                  R3-2     3           4          8
+    3  Organic Romaine                                R5-2     1           4          8
+    3  Organic Coconut Milk                           R5-3     1           5          9
+    3  Organic Hass Avocado                           R2-1     2           6         13
+    4  Vanilla Almond Breeze Almond Milk              R5-1     1           1          7
+    4  Organic Bunny Fruit Snacks Berry Patch        R13-2     1           2          4
+    4  Sea Salt & Vinegar Potato Chips                R7-4     1           3          5
+    4  Organic Unsalted Butter                        R4-5     2           4         11
+    4  Pretzel Crisps Original Deli Style Pretzel     R6-5     1           4         11
+    4  Organic Grade A Large Brown Eggs               R6-3     1           5         10
+
 Batch picking walks 59.1% less for these four orders.
 written figures/fig_single_vs_batch.png
