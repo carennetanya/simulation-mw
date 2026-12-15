@@ -4,28 +4,28 @@
 Walking distance - Batch picking (4 orders per batch, FCFS) (improvement = reduction of the first method compared with the second; + = better)
 comparison                   |    second |     first |   improvement (mean +- sd) | p (paired t) |  p (Holm)
 rl_v2 vs frequency           |     753.7 |     717.0 |      +4.8% +-  2.0        |       <0.001 |    <0.001
-rl_v2 vs cluster             |     755.7 |     717.0 |      +5.1% +-  2.1        |       <0.001 |    <0.001
+rl_v2 vs cluster             |     756.8 |     717.0 |      +5.2% +-  2.3        |       <0.001 |    <0.001
 rl_v2 vs rl_v1               |     758.7 |     717.0 |      +5.5% +-  2.1        |       <0.001 |    <0.001
 rl_v1 vs frequency           |     753.7 |     758.7 |      -0.7% +-  1.7        |        0.107 |     0.213
-cluster vs frequency         |     753.7 |     755.7 |      -0.3% +-  1.5        |        0.444 |     0.444
+cluster vs frequency         |     753.7 |     756.8 |      -0.4% +-  1.5        |        0.257 |     0.257
 frequency vs random          |     781.0 |     753.7 |      +3.5% +-  1.3        |       <0.001 |    <0.001
 
 Makespan - Batch picking (4 orders per batch, FCFS) (improvement = reduction of the first method compared with the second; + = better)
 comparison                   |    second |     first |   improvement (mean +- sd) | p (paired t) |  p (Holm)
 rl_v2 vs frequency           |    1383.0 |    1330.3 |      +3.8% +-  1.6        |       <0.001 |    <0.001
-rl_v2 vs cluster             |    1386.0 |    1330.3 |      +4.0% +-  1.6        |       <0.001 |    <0.001
+rl_v2 vs cluster             |    1384.4 |    1330.3 |      +3.9% +-  1.5        |       <0.001 |    <0.001
 rl_v2 vs rl_v1               |    1372.3 |    1330.3 |      +3.0% +-  1.5        |       <0.001 |    <0.001
 rl_v1 vs frequency           |    1383.0 |    1372.3 |      +0.8% +-  1.5        |        0.032 |     0.064
-cluster vs frequency         |    1383.0 |    1386.0 |      -0.2% +-  1.1        |        0.440 |     0.440
+cluster vs frequency         |    1383.0 |    1384.4 |      -0.1% +-  1.3        |        0.754 |     0.754
 frequency vs random          |    1407.0 |    1383.0 |      +1.7% +-  1.3        |       <0.001 |    <0.001
 
 Avg order time - Batch picking (4 orders per batch, FCFS) (improvement = reduction of the first method compared with the second; + = better)
 comparison                   |    second |     first |   improvement (mean +- sd) | p (paired t) |  p (Holm)
 rl_v2 vs frequency           |     739.9 |     711.5 |      +3.8% +-  1.6        |       <0.001 |    <0.001
-rl_v2 vs cluster             |     739.1 |     711.5 |      +3.7% +-  1.7        |       <0.001 |    <0.001
+rl_v2 vs cluster             |     740.8 |     711.5 |      +3.9% +-  1.5        |       <0.001 |    <0.001
 rl_v2 vs rl_v1               |     733.8 |     711.5 |      +3.0% +-  1.6        |       <0.001 |    <0.001
 rl_v1 vs frequency           |     739.9 |     733.8 |      +0.8% +-  1.3        |        0.010 |     0.020
-cluster vs frequency         |     739.9 |     739.1 |      +0.1% +-  1.0        |        0.608 |     0.608
+cluster vs frequency         |     739.9 |     740.8 |      -0.1% +-  1.5        |        0.717 |     0.717
 frequency vs random          |     752.6 |     739.9 |      +1.7% +-  1.0        |       <0.001 |    <0.001
 
 ===== Single order picking (FCFS): splits with all methods: 20
@@ -33,28 +33,26 @@ frequency vs random          |     752.6 |     739.9 |      +1.7% +-  1.0       
 Walking distance - Single order picking (FCFS) (improvement = reduction of the first method compared with the second; + = better)
 comparison                   |    second |     first |   improvement (mean +- sd) | p (paired t) |  p (Holm)
 rl_v2 vs frequency           |    2060.8 |    2055.7 |      +0.2% +-  1.6        |        0.506 |     0.506
-rl_v2 vs cluster             |    2101.3 |    2055.7 |      +2.2% +-  1.8        |       <0.001 |    <0.001
+rl_v2 vs cluster             |    2103.7 |    2055.7 |      +2.3% +-  1.6        |       <0.001 |    <0.001
 rl_v2 vs rl_v1               |    2078.5 |    2055.7 |      +1.1% +-  1.4        |        0.003 |     0.008
 rl_v1 vs frequency           |    2060.8 |    2078.5 |      -0.9% +-  1.1        |        0.003 |     0.008
-cluster vs frequency         |    2060.8 |    2101.3 |      -2.0% +-  0.9        |       <0.001 |    <0.001
+cluster vs frequency         |    2060.8 |    2103.7 |      -2.1% +-  1.0        |       <0.001 |    <0.001
 frequency vs random          |    2260.4 |    2060.8 |      +8.8% +-  1.2        |       <0.001 |    <0.001
 
 Makespan - Single order picking (FCFS) (improvement = reduction of the first method compared with the second; + = better)
 comparison                   |    second |     first |   improvement (mean +- sd) | p (paired t) |  p (Holm)
 rl_v2 vs frequency           |    2534.9 |    2527.9 |      +0.2% +-  1.0        |        0.265 |     0.529
-rl_v2 vs cluster             |    2570.5 |    2527.9 |      +1.6% +-  1.4        |       <0.001 |    <0.001
+rl_v2 vs cluster             |    2574.6 |    2527.9 |      +1.8% +-  1.1        |       <0.001 |    <0.001
 rl_v2 vs rl_v1               |    2536.6 |    2527.9 |      +0.3% +-  1.0        |        0.153 |     0.458
 rl_v1 vs frequency           |    2534.9 |    2536.6 |      -0.1% +-  0.7        |        0.688 |     0.688
-cluster vs frequency         |    2534.9 |    2570.5 |      -1.4% +-  0.9        |       <0.001 |    <0.001
+cluster vs frequency         |    2534.9 |    2574.6 |      -1.6% +-  0.7        |       <0.001 |    <0.001
 frequency vs random          |    2715.8 |    2534.9 |      +6.7% +-  1.0        |       <0.001 |    <0.001
 
 Avg order time - Single order picking (FCFS) (improvement = reduction of the first method compared with the second; + = better)
 comparison                   |    second |     first |   improvement (mean +- sd) | p (paired t) |  p (Holm)
 rl_v2 vs frequency           |    1275.5 |    1274.8 |      +0.0% +-  1.2        |        0.827 |     1.000
-rl_v2 vs cluster             |    1296.4 |    1274.8 |      +1.6% +-  1.4        |       <0.001 |    <0.001
+rl_v2 vs cluster             |    1297.2 |    1274.8 |      +1.7% +-  1.2        |       <0.001 |    <0.001
 rl_v2 vs rl_v1               |    1275.4 |    1274.8 |      +0.0% +-  1.0        |        0.841 |     1.000
 rl_v1 vs frequency           |    1275.5 |    1275.4 |      +0.0% +-  0.8        |        0.951 |     1.000
-cluster vs frequency         |    1275.5 |    1296.4 |      -1.7% +-  1.0        |       <0.001 |    <0.001
+cluster vs frequency         |    1275.5 |    1297.2 |      -1.7% +-  1.1        |       <0.001 |    <0.001
 frequency vs random          |    1372.0 |    1275.5 |      +7.0% +-  1.1        |       <0.001 |    <0.001
-
-written to compare_rl_out.txt

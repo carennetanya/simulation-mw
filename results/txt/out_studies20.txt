@@ -1,0 +1,201 @@
+LAYOUT: 15 racks R1-R15, 91 sections x 6 slots (3 levels x 2) = 546 slots = 546 SKUs; tour: ORDER START station -> pick stops -> PACKING station -> walk back to the order start station
+SKU=546 slots | pickers=4 stations=1 | batch = 4 orders | splits=20 | test orders per wave=100 | extra pick steps per level=(1, 0, 2) | k*=5, k grid=[2, 5, 10, 20, 30] | LAM=3.2
+split 3/20 done  (plans 83s, simulations 276s; training RL v1 48s, RL v2 6s, RL picking 38s per plan)
+split 1/20 done  (plans 84s, simulations 277s; training RL v1 50s, RL v2 6s, RL picking 38s per plan)
+split 2/20 done  (plans 82s, simulations 281s; training RL v1 48s, RL v2 6s, RL picking 38s per plan)
+split 4/20 done  (plans 80s, simulations 287s; training RL v1 47s, RL v2 6s, RL picking 39s per plan)
+split 5/20 done  (plans 73s, simulations 268s; training RL v1 45s, RL v2 6s, RL picking 37s per plan)
+split 7/20 done  (plans 73s, simulations 268s; training RL v1 42s, RL v2 6s, RL picking 37s per plan)
+split 8/20 done  (plans 73s, simulations 266s; training RL v1 42s, RL v2 6s, RL picking 36s per plan)
+split 6/20 done  (plans 74s, simulations 272s; training RL v1 43s, RL v2 6s, RL picking 37s per plan)
+split 10/20 done  (plans 77s, simulations 260s; training RL v1 45s, RL v2 6s, RL picking 36s per plan)
+split 9/20 done  (plans 77s, simulations 271s; training RL v1 45s, RL v2 6s, RL picking 37s per plan)
+split 11/20 done  (plans 76s, simulations 270s; training RL v1 43s, RL v2 7s, RL picking 37s per plan)
+split 12/20 done  (plans 76s, simulations 278s; training RL v1 44s, RL v2 7s, RL picking 38s per plan)
+split 13/20 done  (plans 73s, simulations 267s; training RL v1 46s, RL v2 5s, RL picking 37s per plan)
+split 15/20 done  (plans 73s, simulations 264s; training RL v1 43s, RL v2 6s, RL picking 36s per plan)
+split 14/20 done  (plans 74s, simulations 270s; training RL v1 45s, RL v2 6s, RL picking 37s per plan)
+split 16/20 done  (plans 72s, simulations 280s; training RL v1 44s, RL v2 6s, RL picking 38s per plan)
+split 17/20 done  (plans 73s, simulations 257s; training RL v1 45s, RL v2 7s, RL picking 35s per plan)
+split 18/20 done  (plans 74s, simulations 253s; training RL v1 46s, RL v2 6s, RL picking 35s per plan)
+split 19/20 done  (plans 77s, simulations 258s; training RL v1 47s, RL v2 6s, RL picking 36s per plan)
+split 20/20 done  (plans 71s, simulations 261s; training RL v1 46s, RL v2 6s, RL picking 36s per plan)
+
+Training time per split (s, mean ± sd over the splits): rl_v1 45.3 ± 2.0, rl_v2 6.1 ± 0.4, rl_pick 36.8 ± 1.1
+
+Table Q1. Storage plans (batch picking: FCFS batching, dynamic assignment, FCFS sequence) - 100 orders, 20 splits
+Storage method                             | Clusters | Walking (m) | Makespan (steps) | Avg order time (steps) | Walking improvement vs Random (mean ± sd) | p (paired t) | Makespan improvement vs Random
+-------------------------------------------+----------+-------------+------------------+------------------------+-------------------------------------------+--------------+-------------------------------
+Random (baseline)                          |        - |       781.0 |            1,407 |                  752.6 |                                         - |            - |                              -
+Frequency (no clusters)                    |        - |       753.7 |            1,383 |                  739.9 |                                3.5% ± 1.3 |       <0.001 |                     1.7% ± 1.3
+Data mining: k = 2 clusters                |        2 |       754.4 |            1,380 |                  738.2 |                                3.4% ± 1.7 |       <0.001 |                     1.9% ± 1.6
+Data mining: k = 5 clusters                |        5 |       756.8 |            1,384 |                  740.8 |                                3.1% ± 1.6 |       <0.001 |                     1.6% ± 1.7
+Data mining: k = 10 clusters               |       10 |       756.9 |            1,384 |                  740.5 |                                3.1% ± 2.0 |       <0.001 |                     1.7% ± 1.3
+Data mining: k = 20 clusters               |       20 |       755.7 |            1,386 |                  739.1 |                                3.2% ± 1.4 |       <0.001 |                     1.5% ± 1.5
+Data mining: k = 30 clusters               |       30 |       753.6 |            1,380 |                  735.8 |                                3.5% ± 1.2 |       <0.001 |                     1.9% ± 1.3
+K-means (Manhattan): k = 2 clusters        |        2 |       753.4 |            1,381 |                  738.9 |                                3.5% ± 1.3 |       <0.001 |                     1.8% ± 1.4
+K-means (Manhattan): k = 5 clusters        |        5 |       751.3 |            1,380 |                  738.3 |                                3.8% ± 1.6 |       <0.001 |                     1.9% ± 1.4
+K-means (Manhattan): k = 10 clusters       |       10 |       754.2 |            1,383 |                  736.6 |                                3.4% ± 1.9 |       <0.001 |                     1.7% ± 1.4
+K-means (Manhattan): k = 20 clusters       |       20 |       751.1 |            1,381 |                  736.4 |                                3.8% ± 2.0 |       <0.001 |                     1.9% ± 1.4
+K-means (Manhattan): k = 30 clusters       |       30 |       754.6 |            1,381 |                  738.2 |                                3.4% ± 1.8 |       <0.001 |                     1.8% ± 1.5
+Data mining: k chosen on validation orders | 5 (mean) |       756.8 |            1,384 |                  740.8 |                                3.1% ± 1.6 |       <0.001 |                     1.6% ± 1.7
+RL v1 (constructive Q-learning)            |        - |       758.7 |            1,372 |                  733.8 |                                2.8% ± 1.4 |       <0.001 |                     2.5% ± 1.3
+RL v2 (improvement Q-learning)             |        - |       717.0 |            1,330 |                  711.5 |                                8.2% ± 1.6 |       <0.001 |                     5.4% ± 1.6
+Improvement = reduction in %, a negative value = worse. RL does not form clusters: it places every SKU directly into a slot.
+k chosen on validation orders per split: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+
+Table Q2a. Single order picking - frequency storage, dynamic assignment, 100 orders, 20 splits
+Picking policy     | Tours | Stops/tour | Walking (m) | Makespan | Avg order time | Station wait | Picker util | Walking impr. vs single FCFS |      p | Makespan impr. vs single FCFS |     p | Order-time impr. vs single FCFS |      p
+-------------------+-------+------------+-------------+----------+----------------+--------------+-------------+------------------------------+--------+-------------------------------+-------+---------------------------------+-------
+Single order, FCFS | 100.0 |       4.66 |       2,061 |    2,535 |          1,276 |        189.7 |        0.83 |                            - |      - |                             - |     - |                               - |      -
+Single order, SPT  | 100.0 |       4.66 |       2,061 |    2,559 |          1,057 |        167.5 |        0.82 |                  -0.0% ± 0.0 | <0.001 |                   -1.0% ± 1.1 | 0.001 |                     17.1% ± 2.1 | <0.001
+Single order, RL   | 100.0 |       4.66 |       2,061 |    2,528 |          1,142 |        176.0 |        0.83 |                  -0.0% ± 0.0 | <0.001 |                    0.3% ± 1.0 | 0.229 |                     10.4% ± 4.6 | <0.001
+single order picking = every order is picked in its own tour (no batching) | FCFS = orders in arrival sequence | SPT = order with the shortest estimated TSP tour first | RL = learned policy that chooses FCFS, SPT or LPT at every decision (rl_pick.py).
+
+Table Q2b. Batch picking (4 orders per batch) - frequency storage, dynamic assignment, FCFS sequence, 100 orders, 20 splits
+Picking policy    | Tours | Stops/tour | Walking (m) | Makespan | Avg order time | Station wait | Picker util | Walking impr. vs batch FCFS |      p | Makespan impr. vs batch FCFS |      p | Order-time impr. vs batch FCFS |      p
+------------------+-------+------------+-------------+----------+----------------+--------------+-------------+-----------------------------+--------+------------------------------+--------+--------------------------------+-------
+Batch, FCFS       |  25.0 |       15.3 |       753.7 |    1,383 |          739.9 |        185.3 |        0.87 |                           - |      - |                            - |      - |                              - |      -
+Batch, similarity |  25.0 |       13.4 |       721.0 |    1,241 |          789.0 |        204.8 |        0.90 |                  4.3% ± 1.6 | <0.001 |                  10.2% ± 2.9 | <0.001 |                    -6.8% ± 3.3 | <0.001
+Batch, section    |  25.0 |       11.3 |       682.1 |    1,258 |          827.5 |        191.1 |        0.90 |                  9.5% ± 1.7 | <0.001 |                   9.0% ± 2.4 | <0.001 |                   -12.0% ± 3.7 | <0.001
+Batch, optimized  |  25.0 |       13.4 |       609.6 |    1,230 |          764.1 |        197.7 |        0.89 |                 19.1% ± 1.1 | <0.001 |                  11.0% ± 3.4 | <0.001 |                    -3.4% ± 4.1 |  0.002
+fcfs = consecutive orders in arrival sequence | similarity = Jaccard similarity of SKUs | section = Jaccard similarity of the pick stops
+optimized = section batches improved by swapping orders between batches while the estimated tour gets shorter.
+
+Table Q2ab. All picking policies vs single order picking with FCFS - frequency storage, 100 orders, 20 splits
+Picking policy     | Walking (m) | Makespan | Avg order time | Walking impr. vs single FCFS |      p | Makespan impr. vs single FCFS |      p | Order-time impr. vs single FCFS |      p
+-------------------+-------------+----------+----------------+------------------------------+--------+-------------------------------+--------+---------------------------------+-------
+Single order, FCFS |       2,061 |    2,535 |          1,276 |                            - |      - |                             - |      - |                               - |      -
+Single order, SPT  |       2,061 |    2,559 |          1,057 |                  -0.0% ± 0.0 | <0.001 |                   -1.0% ± 1.1 |  0.001 |                     17.1% ± 2.1 | <0.001
+Single order, RL   |       2,061 |    2,528 |          1,142 |                  -0.0% ± 0.0 | <0.001 |                    0.3% ± 1.0 |  0.229 |                     10.4% ± 4.6 | <0.001
+Batch, FCFS        |       753.7 |    1,383 |          739.9 |                  63.4% ± 0.5 | <0.001 |                   45.4% ± 1.6 | <0.001 |                     42.0% ± 1.6 | <0.001
+Batch, similarity  |       721.0 |    1,241 |          789.0 |                  65.0% ± 0.6 | <0.001 |                   51.0% ± 1.3 | <0.001 |                     38.1% ± 1.8 | <0.001
+Batch, section     |       682.1 |    1,258 |          827.5 |                  66.9% ± 0.5 | <0.001 |                   50.4% ± 1.0 | <0.001 |                     35.1% ± 1.7 | <0.001
+Batch, optimized   |       609.6 |    1,230 |          764.1 |                  70.4% ± 0.3 | <0.001 |                   51.5% ± 1.7 | <0.001 |                     40.1% ± 2.3 | <0.001
+Shows how much batching saves compared with picking every order separately.
+
+Table Q2c. Assignment of batches to pickers and batch sequence - frequency storage, FCFS batching, 4 pickers, 100 orders, 20 splits
+Assignment | Sequence | Makespan | Avg order time | Walking (m) | Station wait | Picker util | Makespan impr. vs dynamic+FCFS |      p | Order-time impr. vs dynamic+FCFS |      p
+-----------+----------+----------+----------------+-------------+--------------+-------------+--------------------------------+--------+----------------------------------+-------
+dynamic    |     fcfs |    1,383 |          739.9 |       753.7 |        185.3 |        0.87 |                              - |      - |                                - |      -
+dynamic    |      spt |    1,397 |          667.5 |       753.7 |        121.7 |        0.86 |                    -1.1% ± 3.5 |  0.220 |                       9.7% ± 3.2 | <0.001
+static     |     fcfs |    1,439 |          741.2 |       753.7 |        144.8 |        0.84 |                    -4.1% ± 5.8 |  0.006 |                      -0.2% ± 1.2 |  0.539
+static     |      spt |    1,430 |          678.6 |       753.7 |        139.2 |        0.84 |                    -3.5% ± 5.7 |  0.017 |                       8.2% ± 3.0 | <0.001
+balanced   |     fcfs |    1,373 |          743.1 |       753.7 |        187.5 |        0.88 |                     0.7% ± 3.0 |  0.283 |                      -0.5% ± 2.3 |  0.431
+balanced   |      spt |    1,352 |          670.6 |       753.7 |        162.4 |        0.89 |                     2.2% ± 2.4 | <0.001 |                       9.3% ± 3.2 | <0.001
+dynamic = the next free picker takes the next batch | static = batches given to the pickers in advance (round robin)
+balanced = batches handed out longest first to the picker with the smallest estimated workload (LPT)
+fcfs = lowest batch number first | spt = batch with the shortest estimated tour first.
+
+Table Q3. Integrated policy: storage x picking - dynamic assignment, 100 orders, 20 splits
+Storage                   |            Picking | Walking (m) | Makespan | Avg order time | Walking impr. vs Random (same picking) |      p | Walking impr. vs Random + single FCFS |      p | Makespan impr. vs Random + single FCFS |      p | Order-time impr. vs Random + single FCFS |      p
+--------------------------+--------------------+-------------+----------+----------------+----------------------------------------+--------+---------------------------------------+--------+----------------------------------------+--------+------------------------------------------+-------
+Random                    | Single order, FCFS |       2,260 |    2,716 |          1,372 |                                      - |      - |                                     - |      - |                                      - |      - |                                        - |      -
+Random                    |  Single order, SPT |       2,260 |    2,729 |          1,146 |                                      - |      - |                           -0.0% ± 0.0 | <0.001 |                            -0.5% ± 1.1 |  0.081 |                              16.4% ± 1.8 | <0.001
+Random                    |   Single order, RL |       2,260 |    2,712 |          1,234 |                                      - |      - |                           -0.0% ± 0.0 |  0.008 |                             0.1% ± 1.0 |  0.529 |                              10.1% ± 2.1 | <0.001
+Random                    |        Batch, FCFS |       781.0 |    1,407 |          752.6 |                                      - |      - |                           65.4% ± 0.4 | <0.001 |                            48.2% ± 1.0 | <0.001 |                              45.2% ± 1.2 | <0.001
+Random                    |  Batch, similarity |       741.7 |    1,260 |          799.5 |                                      - |      - |                           67.2% ± 0.2 | <0.001 |                            53.6% ± 1.0 | <0.001 |                              41.7% ± 1.6 | <0.001
+Random                    |     Batch, section |       706.8 |    1,273 |          831.7 |                                      - |      - |                           68.7% ± 0.2 | <0.001 |                            53.1% ± 0.9 | <0.001 |                              39.4% ± 1.4 | <0.001
+Random                    |   Batch, optimized |       653.3 |    1,266 |          799.8 |                                      - |      - |                           71.1% ± 0.2 | <0.001 |                            53.4% ± 0.9 | <0.001 |                              41.7% ± 1.6 | <0.001
+Frequency                 | Single order, FCFS |       2,061 |    2,535 |          1,276 |                             8.8% ± 1.2 | <0.001 |                            8.8% ± 1.2 | <0.001 |                             6.7% ± 1.0 | <0.001 |                               7.0% ± 1.1 | <0.001
+Frequency                 |  Single order, SPT |       2,061 |    2,559 |          1,057 |                             8.8% ± 1.2 | <0.001 |                            8.8% ± 1.2 | <0.001 |                             5.8% ± 1.0 | <0.001 |                              22.9% ± 2.1 | <0.001
+Frequency                 |   Single order, RL |       2,061 |    2,528 |          1,142 |                             8.8% ± 1.2 | <0.001 |                            8.8% ± 1.2 | <0.001 |                             6.9% ± 1.2 | <0.001 |                              16.7% ± 4.2 | <0.001
+Frequency                 |        Batch, FCFS |       753.7 |    1,383 |          739.9 |                             3.5% ± 1.3 | <0.001 |                           66.7% ± 0.5 | <0.001 |                            49.1% ± 1.3 | <0.001 |                              46.1% ± 1.5 | <0.001
+Frequency                 |  Batch, similarity |       721.0 |    1,241 |          789.0 |                             2.8% ± 1.5 | <0.001 |                           68.1% ± 0.6 | <0.001 |                            54.3% ± 1.0 | <0.001 |                              42.5% ± 1.5 | <0.001
+Frequency                 |     Batch, section |       682.1 |    1,258 |          827.5 |                             3.5% ± 1.3 | <0.001 |                           69.8% ± 0.4 | <0.001 |                            53.7% ± 0.8 | <0.001 |                              39.7% ± 1.5 | <0.001
+Frequency                 |   Batch, optimized |       609.6 |    1,230 |          764.1 |                             6.7% ± 1.9 | <0.001 |                           73.0% ± 0.5 | <0.001 |                            54.7% ± 1.6 | <0.001 |                              44.3% ± 1.9 | <0.001
+Data mining (k validated) | Single order, FCFS |       2,104 |    2,575 |          1,297 |                             6.9% ± 1.2 | <0.001 |                            6.9% ± 1.2 | <0.001 |                             5.2% ± 1.1 | <0.001 |                               5.4% ± 1.3 | <0.001
+Data mining (k validated) |  Single order, SPT |       2,104 |    2,601 |          1,093 |                             6.9% ± 1.2 | <0.001 |                            6.9% ± 1.2 | <0.001 |                             4.2% ± 1.5 | <0.001 |                              20.3% ± 2.4 | <0.001
+Data mining (k validated) |   Single order, RL |       2,104 |    2,571 |          1,167 |                             6.9% ± 1.2 | <0.001 |                            6.9% ± 1.2 | <0.001 |                             5.3% ± 1.1 | <0.001 |                              14.9% ± 3.9 | <0.001
+Data mining (k validated) |        Batch, FCFS |       756.8 |    1,384 |          740.8 |                             3.1% ± 1.6 | <0.001 |                           66.5% ± 0.5 | <0.001 |                            49.0% ± 1.3 | <0.001 |                              46.0% ± 1.5 | <0.001
+Data mining (k validated) |  Batch, similarity |       725.2 |    1,244 |          789.5 |                             2.2% ± 1.2 | <0.001 |                           67.9% ± 0.5 | <0.001 |                            54.2% ± 1.1 | <0.001 |                              42.5% ± 1.4 | <0.001
+Data mining (k validated) |     Batch, section |       684.2 |    1,260 |          827.4 |                             3.2% ± 1.4 | <0.001 |                           69.7% ± 0.4 | <0.001 |                            53.6% ± 1.3 | <0.001 |                              39.7% ± 1.6 | <0.001
+Data mining (k validated) |   Batch, optimized |       615.3 |    1,246 |          764.7 |                             5.8% ± 1.6 | <0.001 |                           72.8% ± 0.4 | <0.001 |                            54.1% ± 1.5 | <0.001 |                              44.3% ± 2.3 | <0.001
+RL v1                     | Single order, FCFS |       2,078 |    2,537 |          1,275 |                             8.0% ± 1.0 | <0.001 |                            8.0% ± 1.0 | <0.001 |                             6.6% ± 0.9 | <0.001 |                               7.0% ± 1.0 | <0.001
+RL v1                     |  Single order, SPT |       2,078 |    2,564 |          1,056 |                             8.0% ± 1.0 | <0.001 |                            8.0% ± 1.0 | <0.001 |                             5.6% ± 0.9 | <0.001 |                              23.0% ± 1.9 | <0.001
+RL v1                     |   Single order, RL |       2,078 |    2,537 |          1,142 |                             8.0% ± 1.0 | <0.001 |                            8.0% ± 1.0 | <0.001 |                             6.6% ± 1.1 | <0.001 |                              16.7% ± 4.7 | <0.001
+RL v1                     |        Batch, FCFS |       758.7 |    1,372 |          733.8 |                             2.8% ± 1.4 | <0.001 |                           66.4% ± 0.4 | <0.001 |                            49.5% ± 1.0 | <0.001 |                              46.6% ± 1.4 | <0.001
+RL v1                     |  Batch, similarity |       724.2 |    1,240 |          788.9 |                             2.3% ± 1.7 | <0.001 |                           68.0% ± 0.6 | <0.001 |                            54.3% ± 1.1 | <0.001 |                              42.5% ± 1.8 | <0.001
+RL v1                     |     Batch, section |       685.7 |    1,256 |          824.1 |                             3.0% ± 1.5 | <0.001 |                           69.7% ± 0.5 | <0.001 |                            53.8% ± 1.3 | <0.001 |                              40.0% ± 2.1 | <0.001
+RL v1                     |   Batch, optimized |       613.4 |    1,234 |          757.9 |                             6.1% ± 1.5 | <0.001 |                           72.9% ± 0.4 | <0.001 |                            54.6% ± 1.2 | <0.001 |                              44.7% ± 2.3 | <0.001
+RL v2                     | Single order, FCFS |       2,056 |    2,528 |          1,275 |                             9.0% ± 1.6 | <0.001 |                            9.0% ± 1.6 | <0.001 |                             6.9% ± 1.3 | <0.001 |                               7.1% ± 1.1 | <0.001
+RL v2                     |  Single order, SPT |       2,056 |    2,550 |          1,095 |                             9.0% ± 1.6 | <0.001 |                            9.0% ± 1.6 | <0.001 |                             6.1% ± 1.5 | <0.001 |                              20.1% ± 2.0 | <0.001
+RL v2                     |   Single order, RL |       2,056 |    2,535 |          1,179 |                             9.0% ± 1.6 | <0.001 |                            9.0% ± 1.6 | <0.001 |                             6.6% ± 1.9 | <0.001 |                              14.0% ± 3.8 | <0.001
+RL v2                     |        Batch, FCFS |       717.0 |    1,330 |          711.5 |                             8.2% ± 1.6 | <0.001 |                           68.3% ± 0.6 | <0.001 |                            51.0% ± 1.0 | <0.001 |                              48.2% ± 1.1 | <0.001
+RL v2                     |  Batch, similarity |       694.8 |    1,208 |          765.6 |                             6.3% ± 2.4 | <0.001 |                           69.3% ± 0.9 | <0.001 |                            55.5% ± 1.0 | <0.001 |                              44.2% ± 1.5 | <0.001
+RL v2                     |     Batch, section |       653.2 |    1,234 |          810.2 |                             7.6% ± 2.1 | <0.001 |                           71.1% ± 0.6 | <0.001 |                            54.5% ± 1.1 | <0.001 |                              40.9% ± 2.1 | <0.001
+RL v2                     |   Batch, optimized |       589.4 |    1,212 |          735.0 |                             9.8% ± 2.4 | <0.001 |                           73.9% ± 0.6 | <0.001 |                            55.4% ± 1.1 | <0.001 |                              46.5% ± 1.9 | <0.001
+Walking impr. vs Random (same picking) = effect of the storage plan alone | impr. vs Random + single FCFS = effect of the whole combination compared with the simplest system.
+
+Table Q3-walk_m. Matrix of the Walking distance (m): picking (rows) x storage (columns) - mean of 20 splits
+Picking \ Storage  | Random | Frequency | Data mining (k validated) | RL v1 |  RL v2
+-------------------+--------+-----------+---------------------------+-------+-------
+Single order, FCFS |  2,260 |     2,061 |                     2,104 | 2,078 |  2,056
+Single order, SPT  |  2,260 |     2,061 |                     2,104 | 2,078 |  2,056
+Single order, RL   |  2,260 |     2,061 |                     2,104 | 2,078 |  2,056
+Batch, FCFS        |  781.0 |     753.7 |                     756.8 | 758.7 |  717.0
+Batch, similarity  |  741.7 |     721.0 |                     725.2 | 724.2 |  694.8
+Batch, section     |  706.8 |     682.1 |                     684.2 | 685.7 |  653.2
+Batch, optimized   |  653.3 |     609.6 |                     615.3 | 613.4 | 589.4*
+* = best combination (smallest value).
+
+Table Q3-makespan. Matrix of the Makespan (steps): picking (rows) x storage (columns) - mean of 20 splits
+Picking \ Storage  | Random | Frequency | Data mining (k validated) | RL v1 |  RL v2
+-------------------+--------+-----------+---------------------------+-------+-------
+Single order, FCFS |  2,716 |     2,535 |                     2,575 | 2,537 |  2,528
+Single order, SPT  |  2,729 |     2,559 |                     2,601 | 2,564 |  2,550
+Single order, RL   |  2,712 |     2,528 |                     2,571 | 2,537 |  2,535
+Batch, FCFS        |  1,407 |     1,383 |                     1,384 | 1,372 |  1,330
+Batch, similarity  |  1,260 |     1,241 |                     1,244 | 1,240 | 1,208*
+Batch, section     |  1,273 |     1,258 |                     1,260 | 1,256 |  1,234
+Batch, optimized   |  1,266 |     1,230 |                     1,246 | 1,234 |  1,212
+* = best combination (smallest value).
+
+Table Q3-avg_order_time. Matrix of the Avg order time (steps): picking (rows) x storage (columns) - mean of 20 splits
+Picking \ Storage  | Random | Frequency | Data mining (k validated) | RL v1 |  RL v2
+-------------------+--------+-----------+---------------------------+-------+-------
+Single order, FCFS |  1,372 |     1,276 |                     1,297 | 1,275 |  1,275
+Single order, SPT  |  1,146 |     1,057 |                     1,093 | 1,056 |  1,095
+Single order, RL   |  1,234 |     1,142 |                     1,167 | 1,142 |  1,179
+Batch, FCFS        |  752.6 |     739.9 |                     740.8 | 733.8 | 711.5*
+Batch, similarity  |  799.5 |     789.0 |                     789.5 | 788.9 |  765.6
+Batch, section     |  831.7 |     827.5 |                     827.4 | 824.1 |  810.2
+Batch, optimized   |  799.8 |     764.1 |                     764.7 | 757.9 |  735.0
+* = best combination (smallest value).
+
+RL picking policy (single order picking, frequency storage, split 1): state (progress 0-4, station backlog 0-3, spread 0/1) -> rule
+  (0, 0, 1) -> spt
+  (0, 1, 1) -> lpt
+  (0, 2, 1) -> fcfs
+  (0, 3, 1) -> fcfs
+  (1, 0, 0) -> spt
+  (1, 0, 1) -> spt
+  (1, 1, 0) -> lpt
+  (1, 1, 1) -> fcfs
+  (1, 2, 0) -> lpt
+  (1, 2, 1) -> spt
+  (1, 3, 1) -> lpt
+  (2, 0, 0) -> fcfs
+  (2, 0, 1) -> lpt
+  (2, 1, 0) -> spt
+  (2, 1, 1) -> fcfs
+  (2, 2, 0) -> lpt
+  (2, 2, 1) -> lpt
+  (2, 3, 0) -> lpt
+  (2, 3, 1) -> spt
+  (3, 0, 0) -> fcfs
+  (3, 0, 1) -> lpt
+  (3, 1, 0) -> fcfs
+  (3, 1, 1) -> lpt
+  (3, 2, 0) -> lpt
+  (3, 2, 1) -> fcfs
+  (3, 3, 0) -> lpt
+  (3, 3, 1) -> spt
+  (4, 0, 0) -> lpt
+  (4, 0, 1) -> spt
+  (4, 1, 0) -> spt
+  (4, 1, 1) -> lpt
+  (4, 2, 0) -> spt
+  states using fcfs / spt / lpt: 8 / 10 / 14
+
+All runs written to results/csv/studies20_runs.csv (1580 runs, 29.1 min)
