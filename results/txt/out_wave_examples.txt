@@ -1,0 +1,29 @@
+Split 0: 60,000 orders -> 48,000 training orders, 12,000 test orders; test wave = first 100 test orders
+Order lines in the wave: 518 | SKUs per order: mean 5.18, median 5, min 1, max 15 | distinct SKUs in the wave: 284 of 546
+Batches of 4 orders: 25 (batch picking) | tours: 100 (single order picking)
+
+Position = place of the order in the wave (1 = released first). Freq. train = number of the 48,000 training orders
+that contain the SKU (used by the frequency-based plan); freq. wave = number of the 100 wave orders that contain it.
+Pos.  order_id  Line  SKU code  SKU (product name)                             Freq. train  Freq. wave
+   1     91481     1      9387  Granny Smith Apples                                    591           3
+                   2     13176  Bag of Organic Bananas                               6,465          19
+  31      1983     1      2825  Organic Original Hommus                                169           2
+                   2      3896  Organic Honey Sweet Whole Wheat Bread                  173           1
+                   3      5077  100% Whole Wheat Bread                                 905           1
+                   4      8424  Broccoli Crown                                       1,243           2
+                   5     20738  Plain Bagels                                           188           1
+                   6     21137  Organic Strawberries                                 4,602           7
+                   7     22963  Organic Roasted Turkey Breast                          473           1
+                   8     28849  No Salt Added Black Beans                              526           3
+                   9     36011  Organic Fat Free Milk                                  320           1
+                  10     37029  Cream Cheese Spread                                    164           2
+                  11     37067  Organic Banana                                         940           4
+                  12     41844  Honey Nut Cheerios                                     526           2
+                  13     42265  Organic Baby Carrots                                 1,541           3
+                  14     42342  Roasted Turkey Breast                                  385           1
+                  15     42768  Organic Garbanzo Beans                                 480           3
+  40   1531853     1      5479  Italian Sparkling Mineral Water                        479           1
+                   2      8518  Organic Red Onion                                    1,645           3
+                   3     33000  Pure Irish Butter                                      618           1
+                   4     34126  Organic Italian Parsley Bunch                        1,037           6
+                   5     47626  Large Lemon                                          3,489           9

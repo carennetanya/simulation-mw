@@ -29,6 +29,7 @@ Picking policies:
 | `sensitivity_level.py`, `sens_rl.py`, `sens_rlpick.py` | sensitivity analyses |
 | `batching_vs_exact.py` | heuristics compared with exact batching / exact TSP |
 | `verify_hand.py` | simulation checked against hand calculations |
+| `wave_examples.py` | the 100-order test wave of a split, with three example orders |
 | `snapshot.py`, `fig_plans.py`, `visual_manual.py` | figures and animation |
 
 ## Running

@@ -10,6 +10,7 @@ JOBS=${JOBS:-4}
 T=results/txt
 mkdir -p results/csv results/txt figures
 python verify_hand.py                   > $T/out_verify.txt          # simulation checked against hand calculations
+python wave_examples.py                 > $T/out_wave_examples.txt   # the 100-order test wave of split 0 (Table 4.7)
 python choose_k.py         --jobs $JOBS > $T/out_choose_k.txt        # number of clusters k* (validation orders)
 python lam_validation.py   --jobs $JOBS > $T/out_lam_validation.txt  # pair weight LAM of RL v2 (validation orders)
 python studies20.py        --jobs $JOBS > $T/out_studies20.txt       # Q1, Q2, Q3 (storage, picking, storage x picking)
