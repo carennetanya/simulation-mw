@@ -1,42 +1,42 @@
-split 1/20 done (0.4 min)
-split 3/20 done (0.4 min)
-split 4/20 done (0.4 min)
-split 2/20 done (0.4 min)
-split 6/20 done (0.7 min)
-split 7/20 done (0.8 min)
-split 5/20 done (0.8 min)
-split 8/20 done (0.8 min)
-split 10/20 done (1.1 min)
-split 11/20 done (1.1 min)
-split 9/20 done (1.2 min)
-split 12/20 done (1.2 min)
-split 13/20 done (1.5 min)
-split 14/20 done (1.5 min)
-split 15/20 done (1.5 min)
-split 16/20 done (1.6 min)
-split 17/20 done (1.8 min)
-split 19/20 done (1.9 min)
-split 18/20 done (1.9 min)
-split 20/20 done (2.0 min)
+split 1/20 done (0.6 min)
+split 3/20 done (0.6 min)
+split 4/20 done (0.6 min)
+split 2/20 done (0.7 min)
+split 6/20 done (1.1 min)
+split 5/20 done (1.1 min)
+split 7/20 done (1.2 min)
+split 8/20 done (1.2 min)
+split 10/20 done (1.6 min)
+split 11/20 done (1.7 min)
+split 9/20 done (1.8 min)
+split 12/20 done (1.8 min)
+split 13/20 done (2.2 min)
+split 15/20 done (2.3 min)
+split 14/20 done (2.3 min)
+split 16/20 done (2.3 min)
+split 17/20 done (2.7 min)
+split 19/20 done (2.8 min)
+split 18/20 done (2.8 min)
+split 20/20 done (2.9 min)
 
 Table LA. Sensitivity to the extra picking steps per level (level 1-2-3), configuration A (fcfs batching, dynamic assignment, fcfs sequence), 100 orders, 4 pickers, 20 splits
 Extra steps |                   Storage | Walking (m) | Makespan | Avg order time | Makespan impr. vs random |      p | Makespan impr. vs frequency |      p
 ------------+---------------------------+-------------+----------+----------------+--------------------------+--------+-----------------------------+-------
 0-0-0       |                    Random |       781.0 |    1,280 |          686.5 |                        - |      - |                           - |      -
 0-0-0       |                 Frequency |       753.7 |    1,258 |          674.0 |               1.7% ± 1.5 | <0.001 |                           - |      -
-0-0-0       | Data mining (k validated) |       755.7 |    1,259 |          675.0 |               1.6% ± 1.4 | <0.001 |                 -0.1% ± 1.2 |  0.784
+0-0-0       | Data mining (k validated) |       756.8 |    1,258 |          674.7 |               1.7% ± 1.6 | <0.001 |                 -0.0% ± 1.4 |  0.990
 0-0-0       |                     RL v2 |       717.0 |    1,227 |          659.3 |               4.1% ± 1.6 | <0.001 |                  2.4% ± 1.6 | <0.001
 1-0-2       |                    Random |       781.0 |    1,407 |          752.6 |                        - |      - |                           - |      -
 1-0-2       |                 Frequency |       753.7 |    1,383 |          739.9 |               1.7% ± 1.3 | <0.001 |                           - |      -
-1-0-2       | Data mining (k validated) |       755.7 |    1,386 |          739.1 |               1.5% ± 1.5 | <0.001 |                 -0.2% ± 1.1 |  0.440
+1-0-2       | Data mining (k validated) |       756.8 |    1,384 |          740.8 |               1.6% ± 1.7 | <0.001 |                 -0.1% ± 1.3 |  0.754
 1-0-2       |                     RL v2 |       717.0 |    1,330 |          711.5 |               5.4% ± 1.6 | <0.001 |                  3.8% ± 1.6 | <0.001
 2-0-4       |                    Random |       781.0 |    1,535 |          819.6 |                        - |      - |                           - |      -
 2-0-4       |                 Frequency |       753.7 |    1,506 |          805.5 |               1.8% ± 1.4 | <0.001 |                           - |      -
-2-0-4       | Data mining (k validated) |       755.7 |    1,509 |          802.6 |               1.7% ± 1.3 | <0.001 |                 -0.2% ± 1.6 |  0.680
+2-0-4       | Data mining (k validated) |       756.8 |    1,511 |          808.1 |               1.6% ± 1.2 | <0.001 |                 -0.3% ± 1.3 |  0.352
 2-0-4       |                     RL v2 |       717.0 |    1,436 |          765.4 |               6.4% ± 1.7 | <0.001 |                  4.7% ± 1.5 | <0.001
 2-0-2       |                    Random |       781.0 |    1,450 |          775.2 |                        - |      - |                           - |      -
 2-0-2       |                 Frequency |       753.7 |    1,426 |          762.7 |               1.7% ± 1.3 | <0.001 |                           - |      -
-2-0-2       | Data mining (k validated) |       755.7 |    1,430 |          762.3 |               1.4% ± 1.4 | <0.001 |                 -0.3% ± 1.1 |  0.302
+2-0-2       | Data mining (k validated) |       756.8 |    1,426 |          762.9 |               1.6% ± 1.4 | <0.001 |                 -0.0% ± 1.4 |  0.923
 2-0-2       |                     RL v2 |       717.0 |    1,371 |          732.3 |               5.4% ± 1.5 | <0.001 |                  3.8% ± 1.6 | <0.001
 Improvements are reductions in makespan (+ = better), mean +- sd over the splits; p = paired t-test over the splits. Walking distance does not depend on the extra steps.
 
@@ -45,20 +45,20 @@ Extra steps |                   Storage | Walking (m) | Makespan | Avg order tim
 ------------+---------------------------+-------------+----------+----------------+--------------------------+--------+-----------------------------+------
 0-0-0       |                    Random |       653.3 |    1,200 |          510.2 |                        - |      - |                           - |     -
 0-0-0       |                 Frequency |       609.6 |    1,171 |          491.1 |               2.4% ± 3.2 |  0.003 |                           - |     -
-0-0-0       | Data mining (k validated) |       615.0 |    1,167 |          497.7 |               2.7% ± 2.6 | <0.001 |                  0.3% ± 3.8 | 0.747
+0-0-0       | Data mining (k validated) |       615.3 |    1,182 |          500.8 |               1.5% ± 3.3 |  0.058 |                 -1.0% ± 4.1 | 0.339
 0-0-0       |                     RL v2 |       589.4 |    1,165 |          508.3 |               2.9% ± 2.3 | <0.001 |                  0.4% ± 3.4 | 0.552
 1-0-2       |                    Random |       653.3 |    1,337 |          558.4 |                        - |      - |                           - |     -
 1-0-2       |                 Frequency |       609.6 |    1,304 |          540.8 |               2.4% ± 3.9 |  0.012 |                           - |     -
-1-0-2       | Data mining (k validated) |       615.0 |    1,300 |          546.7 |               2.7% ± 2.7 | <0.001 |                  0.2% ± 4.1 | 0.762
+1-0-2       | Data mining (k validated) |       615.3 |    1,322 |          551.2 |               1.1% ± 3.5 |  0.174 |                 -1.5% ± 5.0 | 0.229
 1-0-2       |                     RL v2 |       589.4 |    1,278 |          549.0 |               4.3% ± 2.7 | <0.001 |                  1.9% ± 3.9 | 0.042
 2-0-4       |                    Random |       653.3 |    1,474 |          607.0 |                        - |      - |                           - |     -
 2-0-4       |                 Frequency |       609.6 |    1,436 |          588.7 |               2.5% ± 3.9 |  0.009 |                           - |     -
-2-0-4       | Data mining (k validated) |       615.0 |    1,435 |          596.5 |               2.6% ± 2.6 | <0.001 |                 -0.0% ± 4.0 | 0.949
+2-0-4       | Data mining (k validated) |       615.3 |    1,458 |          600.2 |               1.0% ± 3.6 |  0.220 |                 -1.7% ± 5.0 | 0.170
 2-0-4       |                     RL v2 |       589.4 |    1,391 |          590.3 |               5.6% ± 3.1 | <0.001 |                  3.1% ± 3.7 | 0.002
 2-0-2       |                    Random |       653.3 |    1,384 |          574.6 |                        - |      - |                           - |     -
 2-0-2       |                 Frequency |       609.6 |    1,349 |          557.6 |               2.4% ± 3.9 |  0.011 |                           - |     -
-2-0-2       | Data mining (k validated) |       615.0 |    1,344 |          563.1 |               2.8% ± 2.8 | <0.001 |                  0.3% ± 4.0 | 0.673
+2-0-2       | Data mining (k validated) |       615.3 |    1,368 |          568.4 |               1.1% ± 3.5 |  0.171 |                 -1.4% ± 4.9 | 0.232
 2-0-2       |                     RL v2 |       589.4 |    1,321 |          565.2 |               4.5% ± 2.6 | <0.001 |                  2.0% ± 3.6 | 0.019
 Improvements are reductions in makespan (+ = better), mean +- sd over the splits; p = paired t-test over the splits. Walking distance does not depend on the extra steps.
 
-All runs written to sensitivity_runs.csv (960 runs, 2.0 min)
+All runs written to results/csv/sensitivity_runs.csv (960 runs, 2.9 min)

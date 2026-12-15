@@ -1,39 +1,39 @@
 n=12 instance 1/10 done (0.0 min)
-n=12 instance 2/10 done (0.0 min)
+n=12 instance 2/10 done (0.1 min)
 n=12 instance 3/10 done (0.1 min)
-n=12 instance 4/10 done (0.1 min)
-n=12 instance 5/10 done (0.1 min)
-n=12 instance 6/10 done (0.1 min)
-n=12 instance 7/10 done (0.2 min)
-n=12 instance 8/10 done (0.2 min)
-n=12 instance 9/10 done (0.2 min)
-n=12 instance 10/10 done (0.2 min)
-n=16 instance 1/10 done (0.3 min)
-n=16 instance 2/10 done (0.4 min)
-n=16 instance 3/10 done (0.4 min)
-n=16 instance 4/10 done (0.5 min)
-n=16 instance 5/10 done (0.6 min)
-n=16 instance 6/10 done (0.7 min)
-n=16 instance 7/10 done (0.7 min)
-n=16 instance 8/10 done (0.8 min)
-n=16 instance 9/10 done (0.9 min)
-n=16 instance 10/10 done (1.0 min)
+n=12 instance 4/10 done (0.2 min)
+n=12 instance 5/10 done (0.2 min)
+n=12 instance 6/10 done (0.2 min)
+n=12 instance 7/10 done (0.3 min)
+n=12 instance 8/10 done (0.3 min)
+n=12 instance 9/10 done (0.3 min)
+n=12 instance 10/10 done (0.4 min)
+n=16 instance 1/10 done (0.5 min)
+n=16 instance 2/10 done (0.6 min)
+n=16 instance 3/10 done (0.7 min)
+n=16 instance 4/10 done (0.8 min)
+n=16 instance 5/10 done (1.0 min)
+n=16 instance 6/10 done (1.1 min)
+n=16 instance 7/10 done (1.2 min)
+n=16 instance 8/10 done (1.3 min)
+n=16 instance 9/10 done (1.4 min)
+n=16 instance 10/10 done (1.5 min)
 
 Table E1. Batching heuristics vs the exact optimum (set-partitioning model) (at most 4 orders per batch; total tour length order start -> stops -> packing -> back to order start, steps; 10 instances per size and storage plan)
 Orders | Storage |   Batching | Tour length (steps) | Optimum (steps) | Mean gap to optimum | Max gap | Optimal found
 -------+---------+------------+---------------------+-----------------+---------------------+---------+--------------
-12     | cluster |       fcfs |               301.6 |           270.0 |               11.8% |   19.2% |          0/10
-12     | cluster |  optimized |               282.6 |           270.0 |                4.8% |   13.9% |          0/10
-12     | cluster |    section |               293.4 |           270.0 |                8.8% |   18.9% |          0/10
-12     | cluster | similarity |               297.2 |           270.0 |               10.2% |   18.5% |          0/10
+12     | cluster |       fcfs |               297.2 |           265.0 |               12.3% |   19.2% |          0/10
+12     | cluster |  optimized |               274.6 |           265.0 |                3.6% |    7.2% |          2/10
+12     | cluster |    section |               288.6 |           265.0 |                9.0% |   18.5% |          0/10
+12     | cluster | similarity |               293.0 |           265.0 |               10.7% |   17.3% |          0/10
 12     |  random |       fcfs |               310.2 |           282.6 |                9.8% |   14.4% |          0/10
 12     |  random |  optimized |               289.4 |           282.6 |                2.4% |    5.0% |          1/10
 12     |  random |    section |               300.0 |           282.6 |                6.2% |   15.1% |          0/10
 12     |  random | similarity |               304.8 |           282.6 |                7.9% |   12.8% |          0/10
-16     | cluster |       fcfs |               392.4 |           344.0 |               14.2% |   20.5% |          0/10
-16     | cluster |  optimized |               359.0 |           344.0 |                4.3% |   11.7% |          0/10
-16     | cluster |    section |               378.2 |           344.0 |               10.1% |   14.1% |          0/10
-16     | cluster | similarity |               388.0 |           344.0 |               12.9% |   17.3% |          0/10
+16     | cluster |       fcfs |               394.8 |           344.0 |               14.9% |   23.5% |          0/10
+16     | cluster |  optimized |               357.8 |           344.0 |                4.1% |    8.1% |          1/10
+16     | cluster |    section |               380.2 |           344.0 |               10.7% |   17.0% |          0/10
+16     | cluster | similarity |               391.0 |           344.0 |               13.8% |   19.6% |          0/10
 16     |  random |       fcfs |               411.6 |           369.8 |               11.3% |   17.0% |          0/10
 16     |  random |  optimized |               379.4 |           369.8 |                2.6% |    4.3% |          0/10
 16     |  random |    section |               392.8 |           369.8 |                6.3% |   11.0% |          0/10
@@ -44,13 +44,13 @@ optimized = section batches improved by swapping orders (uses a nearest-neighbou
 Table E1b. Lower bound LB (LP relaxation of the set-partitioning model) vs the exact optimum (10 instances per size and storage plan)
 Orders | Storage | LB (steps) | Optimum (steps) | Mean gap optimum vs LB | Max gap | LB = optimum
 -------+---------+------------+-----------------+------------------------+---------+-------------
-12     | cluster |      269.7 |           270.0 |                  0.12% |   0.42% |         7/10
+12     | cluster |      264.7 |           265.0 |                  0.12% |   0.56% |         7/10
 12     |  random |      281.9 |           282.6 |                  0.25% |   1.06% |         6/10
-16     | cluster |      342.8 |           344.0 |                  0.37% |   2.01% |         5/10
+16     | cluster |      342.9 |           344.0 |                  0.31% |   1.37% |         6/10
 16     |  random |      369.0 |           369.8 |                  0.21% |   0.92% |         6/10
 gap = (optimum - LB) / LB; 0 means the LP relaxation already gives an integer (optimal) batching.
-TSP check 13-15 stops done (1.1 min)
-TSP check 10-12 stops done (1.1 min)
+TSP check 13-15 stops done (1.7 min)
+TSP check 10-12 stops done (1.7 min)
 
 Table E2. TSP heuristic (nearest neighbour + 2-opt + or-opt) vs exact Held-Karp, by number of stops of the batch
 Stops | Batches | Mean gap | Max gap | Optimal found
@@ -59,4 +59,4 @@ Stops | Batches | Mean gap | Max gap | Optimal found
 13-15 |      40 |    2.74% |  14.63% |         20/40
 tour order start station -> all stops -> packing station (no walk back); batches = random groups of 2-6 orders of the data (random storage);
 tsp() uses exact Held-Karp up to 9 stops, so these classes are exactly where the heuristic is used.
-written batching_vs_exact.csv (1.1 min)
+written results/csv/batching_vs_exact.csv (1.7 min)
