@@ -1,28 +1,21 @@
-"""How the three example orders of the data set (Table 4.7 of the report) are picked with single order picking and
-with batch picking (FCFS batching, 4 orders per batch).
+"""The 100-order test wave of split 0 as it is picked with single order picking and with batch picking.
 
-Split 0, frequency-based storage, the 100-order test wave. Both cases are taken from the simulation itself
-(manual_sim.simulate with trace): for single order picking the tour of the order, for batch picking the batch that
-contains the order. Walking distances include the walk back from the packing station to the order start station.
+Single order picking: every order is one tour (100 tours). The script prints the number of SKUs and pick stops per tour
+(minimum, maximum, mean) and how many tours have 1, 2, 3, ... SKUs.
+Batch picking (FCFS batching, 4 orders per batch): 25 batches. For every batch the script prints its orders (positions in
+the wave), the number of SKUs of each order (minimum and maximum), the SKUs of the batch and its pick stops.
+Both are taken from the simulation itself (manual_sim.simulate with trace), frequency-based storage.
 
 python pick_examples.py > results/txt/out_pick_examples.txt
 """
 import argparse
+import statistics
+from collections import Counter
 from dataclasses import replace
 from types import SimpleNamespace
 
 import manual_sim as M
 import wh_sim as W
-
-POSITIONS = (1, 40, 31)            # positions in the wave of the three example orders (Table 4.7): 2, 5 and 15 SKUs
-
-
-def tour_m(lay, walk, e):
-    cells = [e["start_pos"]]
-    for c in list(e["route"]) + [walk.svc[e["station"]]]:
-        cells += walk.path(cells[-1], c)[1:]
-    cells += walk.path(cells[-1], walk.start)[1:]                  # walk back to the order start station
-    return sum(lay.step_m(a, b) for a, b in zip(cells, cells[1:]))
 
 
 def main():
@@ -34,26 +27,40 @@ def main():
     a.synthetic = False
     mc = M.mcfg_from_args(a)
     ctx = M.Ctx(M.load_data(a), mc, SimpleNamespace(split_seed=0))
-    lay, walk = ctx.lay, ctx.walk
     skus, train, test = ctx.split(100, 0)
     asg = W.assign_frequency(skus, ctx.slots, train)
     tr_b, tr_s = [], []
-    mb = M.simulate(walk, mc, asg, test, batching="fcfs", seq="fcfs", trace=tr_b)
-    ms = M.simulate(walk, replace(mc, batch_items=0, batch_orders=1), asg, test, batching="fcfs", seq="fcfs", trace=tr_s)
+    mb = M.simulate(ctx.walk, mc, asg, test, batching="fcfs", seq="fcfs", trace=tr_b)
+    ms = M.simulate(ctx.walk, replace(mc, batch_items=0, batch_orders=1), asg, test, batching="fcfs", seq="fcfs", trace=tr_s)
+    n = [len(o) for o in test]
 
-    print("Split 0, frequency-based storage, test wave of 100 orders. Distances include the walk back.")
-    print(f"Whole wave: single order picking {len(tr_s)} tours, {ms['walk_m']:.1f} m | "
-          f"batch picking (FCFS, 4 orders) {len(tr_b)} tours, {mb['walk_m']:.1f} m\n")
-    print(f"{'Pos.':>4} {'SKUs':>4} | {'single: stops':>13} {'m':>6} | {'batch':>5} {'orders of the batch (positions)':<32} "
-          f"{'SKUs':>4} {'stops':>5} {'m':>6} {'m per order':>11}")
-    for pos in POSITIONS:
-        o = pos - 1
-        es = next(e for e in tr_s if e["orders"] == [o])
-        eb = next(e for e in tr_b if o in e["orders"])
-        Ls, Lb = tour_m(lay, walk, es), tour_m(lay, walk, eb)
-        members = ", ".join(str(i + 1) for i in eb["orders"])
-        print(f"{pos:>4} {len(test[o]):>4} | {len(es['route']):>13} {Ls:>6.1f} | {eb['batch'] + 1:>5} {members:<32} "
-              f"{len(eb['skus']):>4} {len(eb['route']):>5} {Lb:>6.1f} {Lb / len(eb['orders']):>11.1f}")
+    print("SINGLE ORDER PICKING - split 0, 100 test orders, frequency-based storage")
+    sk = [len(e["skus"]) for e in tr_s]
+    st = [len(e["route"]) for e in tr_s]
+    print(f"tours {len(tr_s)} | orders per tour 1 | SKUs per tour: min {min(sk)}, max {max(sk)}, mean {statistics.mean(sk):.2f}, "
+          f"median {statistics.median(sk):g} | pick stops per tour: min {min(st)}, max {max(st)}, mean {statistics.mean(st):.2f} | "
+          f"order lines {sum(sk)} | walking {ms['walk_m']:.1f} m")
+    c = Counter(sk)
+    groups = [(1, 1), (2, 2), (3, 3), (4, 5), (6, 10), (11, 15), (16, 99)]
+    for lo, hi in groups:
+        k = sum(v for s, v in c.items() if lo <= s <= hi)
+        if k:
+            print(f"  tours with {lo if lo == hi else f'{lo}-{hi}'} SKUs: {k}")
+
+    print("\nBATCH PICKING - FCFS batching, 4 orders per batch, same wave")
+    print(f"{'Batch':>5}  {'orders (positions)':<18} {'SKUs per order':<16} {'min':>3} {'max':>3} {'lines':>5} {'SKUs':>4} {'stops':>5}")
+    bs, bl, bst = [], [], []
+    for e in sorted(tr_b, key=lambda e: e["batch"]):
+        o = e["orders"]
+        per = [n[i] for i in o]
+        bs.append(len(e["skus"])); bl.append(sum(per)); bst.append(len(e["route"]))
+        print(f"{e['batch'] + 1:>5}  {'-'.join([str(o[0] + 1), str(o[-1] + 1)]):<18} {', '.join(map(str, per)):<16} "
+              f"{min(per):>3} {max(per):>3} {sum(per):>5} {len(e['skus']):>4} {len(e['route']):>5}")
+    print(f"batches {len(tr_b)} | orders per batch 4 | SKUs per order: min {min(n)}, max {max(n)} | order lines per batch: "
+          f"min {min(bl)}, max {max(bl)}, mean {statistics.mean(bl):.2f} | different SKUs per batch: min {min(bs)}, max {max(bs)}, "
+          f"mean {statistics.mean(bs):.2f} | pick stops per batch: min {min(bst)}, max {max(bst)}, mean {statistics.mean(bst):.2f} | "
+          f"walking {mb['walk_m']:.1f} m")
+    print("lines = order lines of the 4 orders; SKUs = different SKUs (an SKU in two orders of the batch is counted once)")
 
 
 if __name__ == "__main__":

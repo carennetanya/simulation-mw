@@ -1,7 +1,38 @@
-Split 0, frequency-based storage, test wave of 100 orders. Distances include the walk back.
-Whole wave: single order picking 100 tours, 2124.3 m | batch picking (FCFS, 4 orders) 25 tours, 781.2 m
+SINGLE ORDER PICKING - split 0, 100 test orders, frequency-based storage
+tours 100 | orders per tour 1 | SKUs per tour: min 1, max 15, mean 5.18, median 5 | pick stops per tour: min 1, max 13, mean 4.63 | order lines 518 | walking 2124.3 m
+  tours with 1 SKUs: 15
+  tours with 2 SKUs: 19
+  tours with 3 SKUs: 8
+  tours with 4-5 SKUs: 16
+  tours with 6-10 SKUs: 33
+  tours with 11-15 SKUs: 9
 
-Pos. SKUs | single: stops      m | batch orders of the batch (positions)  SKUs stops      m m per order
-   1    2 |             2   14.4 |     1 1, 2, 3, 4                         19    13   28.5         7.1
-  40    5 |             5   19.7 |    10 37, 38, 39, 40                     13    13   30.0         7.5
-  31   15 |            13   31.6 |     8 29, 30, 31, 32                     30    21   31.8         8.0
+BATCH PICKING - FCFS batching, 4 orders per batch, same wave
+Batch  orders (positions) SKUs per order   min max lines SKUs stops
+    1  1-4                2, 3, 9, 6         2   9    20   19    13
+    2  5-8                1, 3, 1, 8         1   8    13   13    11
+    3  9-12               2, 1, 7, 5         1   7    15   15    10
+    4  13-16              1, 9, 2, 3         1   9    15   15    15
+    5  17-20              1, 15, 7, 2        1  15    25   25    19
+    6  21-24              3, 11, 9, 4        3  11    27   26    16
+    7  25-28              9, 8, 2, 2         2   9    21   21    15
+    8  29-32              8, 7, 15, 1        1  15    31   30    21
+    9  33-36              7, 12, 1, 2        1  12    22   22    17
+   10  37-40              4, 2, 2, 5         2   5    13   13    13
+   11  41-44              1, 3, 2, 5         1   5    11   10     7
+   12  45-48              9, 2, 12, 7        2  12    30   28    21
+   13  49-52              2, 1, 1, 5         1   5     9    9     8
+   14  53-56              6, 7, 9, 8         6   9    30   30    22
+   15  57-60              3, 5, 10, 7        3  10    25   24    17
+   16  61-64              2, 2, 2, 14        2  14    20   20    14
+   17  65-68              5, 7, 5, 5         5   7    22   22    17
+   18  69-72              4, 9, 7, 5         4   9    25   23    21
+   19  73-76              4, 7, 4, 8         4   8    23   23    17
+   20  77-80              13, 12, 2, 8       2  13    35   33    22
+   21  81-84              10, 2, 7, 1        1  10    20   20    15
+   22  85-88              6, 1, 4, 8         1   8    19   18    15
+   23  89-92              1, 4, 6, 2         1   6    13   13    13
+   24  93-96              1, 6, 6, 1         1   6    14   14    14
+   25  97-100             12, 2, 3, 3        2  12    20   19    16
+batches 25 | orders per batch 4 | SKUs per order: min 1, max 15 | order lines per batch: min 9, max 35, mean 20.72 | different SKUs per batch: min 9, max 33, mean 20.20 | pick stops per batch: min 7, max 22, mean 15.56 | walking 781.2 m
+lines = order lines of the 4 orders; SKUs = different SKUs (an SKU in two orders of the batch is counted once)

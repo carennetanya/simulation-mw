@@ -11,7 +11,7 @@ T=results/txt
 mkdir -p results/csv results/txt figures
 python verify_hand.py                   > $T/out_verify.txt          # simulation checked against hand calculations
 python wave_examples.py                 > $T/out_wave_examples.txt   # the 100-order test wave of split 0 (Table 4.7)
-python pick_examples.py                 > $T/out_pick_examples.txt   # the 3 example orders in single order and batch picking (Table 4.8)
+python pick_examples.py                 > $T/out_pick_examples.txt   # the 100-order wave in single order picking and in batch picking (Tables 4.8 and 4.9)
 python single_vs_batch_example.py      > $T/out_single_vs_batch.txt # same 4 orders: single order vs batch picking (Figure 3.2)
 python choose_k.py         --jobs $JOBS > $T/out_choose_k.txt        # number of clusters k* (validation orders)
 python lam_validation.py   --jobs $JOBS > $T/out_lam_validation.txt  # pair weight LAM of RL v2 (validation orders)
