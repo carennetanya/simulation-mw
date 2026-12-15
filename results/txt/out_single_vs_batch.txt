@@ -1,0 +1,16 @@
+Split 0, frequency-based storage, the first four orders of the test wave
+Walk back packing station -> order start station: 4.8 m (needed after every tour except a picker's last one)
+
+SINGLE ORDER PICKING: one tour per order
+  tour 1: order 1 (2 SKUs), 2 pick stops, picker 1, tour 9.6 m + walk back 4.8 m
+  tour 2: order 2 (3 SKUs), 3 pick stops, picker 2, tour 9.6 m + walk back 4.8 m
+  tour 3: order 3 (9 SKUs), 6 pick stops, picker 3, tour 12.1 m + walk back 4.8 m
+  tour 4: order 4 (6 SKUs), 5 pick stops, picker 4, tour 19.2 m + walk back 4.8 m
+  total: 4 tours, 16 pick stops, tours 50.6 m + 4 walks back 19.1 m = 69.7 m
+
+BATCH PICKING (FCFS batching, 4 orders per batch): one tour for the four orders
+  batch 1: orders 1, 2, 3, 4, 19 SKUs, 13 pick stops (SKUs of different orders in the same section share a stop), picker 1
+  total: 1 tour, 23.7 m + 1 walk back 4.8 m = 28.5 m
+
+Batch picking walks 59.1% less for these four orders.
+written figures/fig_single_vs_batch.png
