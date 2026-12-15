@@ -1,0 +1,7 @@
+Split 0, frequency-based storage, test wave of 100 orders. Distances include the walk back.
+Whole wave: single order picking 100 tours, 2124.3 m | batch picking (FCFS, 4 orders) 25 tours, 781.2 m
+
+Pos. SKUs | single: stops      m | batch orders of the batch (positions)  SKUs stops      m m per order
+   1    2 |             2   14.4 |     1 1, 2, 3, 4                         19    13   28.5         7.1
+  40    5 |             5   19.7 |    10 37, 38, 39, 40                     13    13   30.0         7.5
+  31   15 |            13   31.6 |     8 29, 30, 31, 32                     30    21   31.8         8.0

@@ -30,6 +30,7 @@ Picking policies:
 | `batching_vs_exact.py` | heuristics compared with exact batching / exact TSP |
 | `verify_hand.py` | simulation checked against hand calculations |
 | `wave_examples.py` | the 100-order test wave of a split, with three example orders |
+| `pick_examples.py` | the three example orders picked with single order picking and with batch picking (Table 4.8) |
 | `single_vs_batch_example.py` | the same four orders picked as single orders and as one batch (Figure 3.2) |
 | `snapshot.py`, `fig_plans.py`, `visual_manual.py` | figures and animation |
 
