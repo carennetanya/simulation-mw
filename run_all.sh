@@ -25,3 +25,4 @@ python sens_rlpick.py      --jobs $JOBS > $T/out_sens_rlpick.txt     # RL pickin
 python batching_vs_exact.py             > $T/out_exact.txt           # heuristics vs exact batching and exact TSP
 python snapshot.py --time 300                                        # figures/fig_snapshot.png
 python fig_plans.py                                                  # figures/fig_plans.png, fig_traffic.png, fig_k_lam.png
+python sku_classes.py                   > $T/out_sku_classes.txt     # Tables A.9-A.11 (frequency classes, clusters, all SKUs)

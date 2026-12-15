@@ -1,0 +1,25 @@
+Split 0: frequencies counted in the 48,000 training orders (250,795 order lines of the 546 SKUs)
+
+FREQUENCY CLASSES (colours of Figures 4.3 and 4.4)
+Class |     Ranks | SKUs | Orders per SKU (min-max) | Share of order lines | Most frequent SKUs
+    1 |    1-110  |  110 |         526 - 7,798      |                55.0% | Banana; Bag of Organic Bananas; Organic Strawberries
+    2 |  111-219  |  109 |         307 - 526        |                17.1% | No Salt Added Black Beans; Vanilla Almond Breeze Almond Milk; 100% Raw Coconut Water
+    3 |  220-328  |  109 |         235 - 306        |                11.7% | Marinara Sauce; Organic Yellow Peaches; Pure Coconut Water
+    4 |  329-437  |  109 |         186 - 234        |                 9.0% | Cola; Organic Cheese Frozen Pizza; Organic Whole Kernel Sweet Corn No Salt Added
+    5 |  438-546  |  109 |         144 - 185        |                 7.2% | Cage Free Large White Eggs; Honeydew Melon; Organic Low Sodium Vegetable Broth
+
+DATA-MINING CLUSTERS (hierarchical, average linkage, Jaccard, k = 5)
+Cluster | SKUs | Sections | Mean orders per SKU | SKUs in class 1/2/3/4/5 | Most frequent SKUs of the cluster
+      1 |  449 |     74.8 |               492.3 |         100/94/85/88/82 | Banana; Bag of Organic Bananas; Organic Strawberries; Organic Baby Spinach; Large Lemon
+      2 |   34 |      5.7 |               382.7 |              6/3/12/8/5 | Organic Blueberries; Raspberries; Hass Avocados; Soda; Organic Spring Mix
+      3 |   50 |      8.3 |               282.3 |           4/11/10/10/15 | 100% Whole Wheat Bread; 2% Reduced Fat Milk; Whole Milk; Fat Free Milk; Cherubs Heavenly Salad Tomatoes
+      4 |    9 |      1.5 |               214.2 |               0/1/2/1/5 | Distilled Water; Water; Natural Artesian Water; Organic Free Range Chicken Broth; Natural Artisan Water
+      5 |    4 |      0.7 |               179.2 |               0/0/0/2/2 | Original Hot Sauce; Chocolate Chip Cookie Dough Ice Cream; Aluminum Foil; Organic Dijon Mustard
+
+SKUs of the small clusters (all clusters except the largest):
+  cluster 2 (34 SKUs): Organic Blueberries; Raspberries; Hass Avocados; Soda; Organic Spring Mix; Clementines; Romaine Hearts; Blackberries; Reduced Fat 2% Milk; Seedless Cucumbers; Honeycrisp Apples; Organic Extra Virgin Olive Oil; Sparkling Water; Organic Tortilla Chips; Sparkling Mineral Water; Baby Cucumbers; Green Seedless Grapes; Chocolate Chip Cookies; Sweet Kale Salad Mix; Packaged Grape Tomatoes; Red Seedless Grapes; Roasted Pine Nut Hummus; Sinfully Sweet Campari Tomatoes; Trail Mix; Dried Mango; Rainbow Bell Peppers; Mixed Fruit Fruit Snacks; Organic Fuji Apples; 0% Greek Strained Yogurt; Organic Simply Naked Pita Chips; Kiwi; Broccoli Florettes; Organic Green Beans; Cauliflower Florets
+  cluster 3 (50 SKUs): 100% Whole Wheat Bread; 2% Reduced Fat Milk; Whole Milk; Fat Free Milk; Cherubs Heavenly Salad Tomatoes; Original Orange Juice; Organic 2% Reduced Fat Milk; Creamy Peanut Butter; Sour Cream; Oven Roasted Turkey Breast; Natural Spring Water; Heavy Whipping Cream; Lemonade; Original No Pulp 100% Florida Orange Juice; Black Beans; Iceberg Lettuce; Chocolate Ice Cream; Cage Free Brown Eggs-Large, Grade A; Classic Hummus; Fridge Pack Cola; Original Nooks & Crannies English Muffins; Ginger Ale; European Cucumber; Tomato Ketchup; Cereal; Cola; 100 Calorie  Per Bag Popcorn; Pure & Natural Sour Cream; Purified Water; Coke Classic; Original Whipped Cream Cheese; Real Mayonnaise; Super Soft Taco Flour Tortillas; Eggo Homestyle Waffles; Boneless Skinless Chicken Thighs; Spaghetti Pasta; Fresh CA Grown Eggs; Pure Baking Soda; Original Rice Pilaf Mix; Shredded Sharp Cheddar Cheese; Scoops! Tortilla Chips; Penne Pasta; Vitamin D Whole Milk; Vanilla Ice Cream; Natural Sharp Cheddar Sliced Cheese; Select-A-Size White Paper Towels; Pulp Free Orange Juice; White Giant Paper Towel Rolls; Squeeze Tomato Ketchup; Goldfish Cheddar Baked Snack Crackers
+  cluster 4 (9 SKUs): Distilled Water; Water; Natural Artesian Water; Organic Free Range Chicken Broth; Natural Artisan Water; Apple Cider Vinegar; Coconut Water; Alpine Spring Water; Reduced Fat Milk
+  cluster 5 (4 SKUs): Original Hot Sauce; Chocolate Chip Cookie Dough Ice Cream; Aluminum Foil; Organic Dijon Mustard
+
+written results/csv/sku_classes.csv (546 SKUs: rank, name, orders, share, class, cluster)

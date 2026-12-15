@@ -1,0 +1,547 @@
+rank,sku,orders_train,share_of_orders_pct,frequency_class,cluster
+1,Banana,7798,16.25,1,1
+2,Bag of Organic Bananas,6465,13.47,1,1
+3,Organic Strawberries,4602,9.59,1,1
+4,Organic Baby Spinach,4111,8.56,1,1
+5,Large Lemon,3489,7.27,1,1
+6,Organic Avocado,3128,6.52,1,1
+7,Organic Hass Avocado,3023,6.30,1,1
+8,Strawberries,2786,5.80,1,1
+9,Limes,2625,5.47,1,1
+10,Organic Raspberries,2329,4.85,1,1
+11,Organic Whole Milk,2084,4.34,1,1
+12,Organic Blueberries,2020,4.21,1,2
+13,Organic Zucchini,1948,4.06,1,1
+14,Organic Cucumber,1909,3.98,1,1
+15,Organic Yellow Onion,1849,3.85,1,1
+16,Organic Garlic,1743,3.63,1,1
+17,Seedless Red Grapes,1686,3.51,1,1
+18,Organic Grape Tomatoes,1673,3.49,1,1
+19,Organic Red Onion,1645,3.43,1,1
+20,Asparagus,1602,3.34,1,1
+21,Yellow Onions,1583,3.30,1,1
+22,Organic Baby Carrots,1541,3.21,1,1
+23,Honeycrisp Apple,1524,3.17,1,1
+24,Organic Cilantro,1469,3.06,1,1
+25,Organic Lemon,1469,3.06,1,1
+26,Sparkling Water Grapefruit,1436,2.99,1,1
+27,Organic Fuji Apple,1358,2.83,1,1
+28,Raspberries,1336,2.78,1,2
+29,Small Hass Avocado,1317,2.74,1,1
+30,Organic Baby Arugula,1253,2.61,1,1
+31,Organic Large Extra Fancy Fuji Apple,1246,2.60,1,1
+32,Broccoli Crown,1243,2.59,1,1
+33,Organic Gala Apples,1219,2.54,1,1
+34,Original Hummus,1211,2.52,1,1
+35,Red Peppers,1209,2.52,1,1
+36,Organic Blackberries,1176,2.45,1,1
+37,Michigan Organic Kale,1142,2.38,1,1
+38,Organic Half & Half,1125,2.34,1,1
+39,Organic Tomato Cluster,1119,2.33,1,1
+40,Fresh Cauliflower,1109,2.31,1,1
+41,Organic Garnet Sweet Potato (Yam),1099,2.29,1,1
+42,Organic Small Bunch Celery,1073,2.24,1,1
+43,Carrots,1063,2.21,1,1
+44,Green Bell Pepper,1051,2.19,1,1
+45,Cucumber Kirby,1041,2.17,1,1
+46,Organic Italian Parsley Bunch,1037,2.16,1,1
+47,Organic Peeled Whole Baby Carrots,1031,2.15,1,1
+48,Half & Half,1029,2.14,1,1
+49,Organic Red Bell Pepper,991,2.06,1,1
+50,Blueberries,979,2.04,1,1
+51,Hass Avocados,975,2.03,1,2
+52,Organic Granny Smith Apple,947,1.97,1,1
+53,Apple Honeycrisp Organic,942,1.96,1,1
+54,Organic Banana,940,1.96,1,1
+55,Spring Water,940,1.96,1,1
+56,Red Vine Tomato,926,1.93,1,1
+57,Unsweetened Almondmilk,912,1.90,1,1
+58,100% Whole Wheat Bread,905,1.89,1,3
+59,Organic Unsweetened Almond Milk,900,1.88,1,1
+60,Boneless Skinless Chicken Breasts,888,1.85,1,1
+61,Organic Whole String Cheese,877,1.83,1,1
+62,Extra Virgin Olive Oil,850,1.77,1,1
+63,Garlic,849,1.77,1,1
+64,Jalapeno Peppers,848,1.77,1,1
+65,Organic Navel Orange,848,1.77,1,1
+66,Lime Sparkling Water,844,1.76,1,1
+67,Roma Tomato,829,1.73,1,1
+68,Organic Ginger Root,818,1.70,1,1
+69,Large Alfresco Eggs,816,1.70,1,1
+70,Bunched Cilantro,812,1.69,1,1
+71,Organic D'Anjou Pears,806,1.68,1,1
+72,Orange Bell Pepper,805,1.68,1,1
+73,Uncured Genoa Salami,774,1.61,1,1
+74,Organic Kiwi,764,1.59,1,1
+75,Organic Lacinato (Dinosaur) Kale,753,1.57,1,1
+76,Organic Grade A Free Range Large Brown Eggs,751,1.56,1,1
+77,Sparkling Natural Mineral Water,730,1.52,1,1
+78,Organic Broccoli,714,1.49,1,1
+79,Organic Carrot Bunch,712,1.48,1,1
+80,Grated Parmesan,699,1.46,1,1
+81,Organic Reduced Fat 2% Milk,669,1.39,1,1
+82,Hass Avocado,668,1.39,1,1
+83,Red Raspberries,655,1.36,1,1
+84,Soda,647,1.35,1,2
+85,2% Reduced Fat Milk,643,1.34,1,3
+86,Unsweetened Original Almond Breeze Almond Milk,640,1.33,1,1
+87,Organic Black Beans,639,1.33,1,1
+88,Grape White/Green Seedless,627,1.31,1,1
+89,Red Onion,619,1.29,1,1
+90,Pure Irish Butter,618,1.29,1,1
+91,Green Onions,608,1.27,1,1
+92,Unsalted Butter,604,1.26,1,1
+93,"Clementines, Bag",599,1.25,1,1
+94,Feta Cheese Crumbles,596,1.24,1,1
+95,Russet Potato,596,1.24,1,1
+96,Organic Baby Broccoli,595,1.24,1,1
+97,Granny Smith Apples,591,1.23,1,1
+98,Organic Spring Mix,584,1.22,1,2
+99,Sparkling Lemon Water,575,1.20,1,1
+100,Organic Broccoli Florets,570,1.19,1,1
+101,Clementines,564,1.18,1,2
+102,Shredded Parmesan,560,1.17,1,1
+103,Whole Milk,553,1.15,1,3
+104,Organic Reduced Fat Milk,544,1.13,1,1
+105,Unsweetened Vanilla Almond Milk,538,1.12,1,1
+106,Cantaloupe,534,1.11,1,1
+107,100% Recycled Paper Towels,533,1.11,1,1
+108,Organic Sticks Low Moisture Part Skim Mozzarella String Cheese,531,1.11,1,1
+109,Fat Free Milk,526,1.10,1,3
+110,Honey Nut Cheerios,526,1.10,1,1
+111,No Salt Added Black Beans,526,1.10,2,1
+112,Vanilla Almond Breeze Almond Milk,523,1.09,2,1
+113,100% Raw Coconut Water,520,1.08,2,1
+114,Yellow Bell Pepper,518,1.08,2,1
+115,Organic Roma Tomato,513,1.07,2,1
+116,Fresh Ginger Root,511,1.06,2,1
+117,Sharp Cheddar Cheese,509,1.06,2,1
+118,Green Beans,508,1.06,2,1
+119,Organic Romaine Lettuce,505,1.05,2,1
+120,Organic Basil,501,1.04,2,1
+121,Bartlett Pears,500,1.04,2,1
+122,Organic Russet Potato,495,1.03,2,1
+123,Organic Whole Strawberries,494,1.03,2,1
+124,Organic Romaine,492,1.02,2,1
+125,Organic Extra Firm Tofu,490,1.02,2,1
+126,Baby Spinach,486,1.01,2,1
+127,Brussels Sprouts,481,1.00,2,1
+128,Organic Garbanzo Beans,480,1.00,2,1
+129,Italian Sparkling Mineral Water,479,1.00,2,1
+130,Organic Large Brown Grade AA Cage Free Eggs,478,1.00,2,1
+131,Organic Roasted Turkey Breast,473,0.99,2,1
+132,Pineapple Chunks,472,0.98,2,1
+133,Total 0% Greek Yogurt,472,0.98,2,1
+134,Whipped Cream Cheese,471,0.98,2,1
+135,Organic Coconut Milk,458,0.95,2,1
+136,"Organic Red Radish, Bunch",451,0.94,2,1
+137,Cherubs Heavenly Salad Tomatoes,445,0.93,2,3
+138,Romaine Hearts,444,0.93,2,2
+139,Frozen Organic Wild Blueberries,443,0.92,2,1
+140,Organic Celery Hearts,443,0.92,2,1
+141,Original Orange Juice,443,0.92,2,3
+142,Organic Sour Cream,438,0.91,2,1
+143,Organic Large Grade AA Brown Eggs,437,0.91,2,1
+144,Blackberries,431,0.90,2,2
+145,Pure Sparkling Water,430,0.90,2,1
+146,Lightly Salted Baked Snap Pea Crisps,427,0.89,2,1
+147,Shredded Mild Cheddar Cheese,421,0.88,2,1
+148,Total 0% Nonfat Greek Yogurt,421,0.88,2,1
+149,Organic Bartlett Pear,413,0.86,2,1
+150,Total 2% with Strawberry Lowfat Greek Strained Yogurt,411,0.86,2,1
+151,Gala Apples,408,0.85,2,1
+152,Shredded Mozzarella,408,0.85,2,1
+153,Organic Hothouse Cucumbers,405,0.84,2,1
+154,Organic 2% Reduced Fat Milk,404,0.84,2,3
+155,Total Greek Strained Yogurt,404,0.84,2,1
+156,Creamy Peanut Butter,403,0.84,2,3
+157,Sour Cream,402,0.84,2,3
+158,Organic Baby Rainbow Carrots,393,0.82,2,1
+159,Sweet Onion,393,0.82,2,1
+160,Boneless Skinless Chicken Breast,390,0.81,2,1
+161,Organic Bell Pepper,387,0.81,2,1
+162,Ground Turkey Breast,385,0.80,2,1
+163,Roasted Turkey Breast,385,0.80,2,1
+164,Electrolyte Enhanced Water,382,0.80,2,1
+165,Organic Bread with 21 Whole Grains,382,0.80,2,1
+166,Oven Roasted Turkey Breast,382,0.80,2,3
+167,Natural Spring Water,381,0.79,2,3
+168,Heavy Whipping Cream,376,0.78,2,3
+169,Peach Pear Flavored Sparkling Water,373,0.78,2,1
+170,White Onion,369,0.77,2,1
+171,Organic Riced Cauliflower,368,0.77,2,1
+172,Organic Grade A Large Brown Eggs,365,0.76,2,1
+173,Organic Jalapeno Pepper,365,0.76,2,1
+174,Organic Milk,364,0.76,2,1
+175,Organic Broccoli Crowns,363,0.76,2,1
+176,Spinach,361,0.75,2,1
+177,Organic Raw Kombucha Gingerade,355,0.74,2,1
+178,Organic Diced Tomatoes,353,0.74,2,1
+179,Total 2% All Natural Greek Strained Yogurt with Honey,352,0.73,2,1
+180,Large Grapefruit,349,0.73,2,1
+181,Roasted Red Pepper Hummus,349,0.73,2,1
+182,Uncured Hickory Smoked Sunday Bacon,348,0.72,2,1
+183,Organic Snipped Green Beans,346,0.72,2,1
+184,Organic Egg Whites,345,0.72,2,1
+185,Salted Butter,341,0.71,2,1
+186,Organic White Onions,338,0.70,2,1
+187,Lemonade,337,0.70,2,3
+188,Organic Heavy Whipping Cream,337,0.70,2,1
+189,Creamy Almond Butter,336,0.70,2,1
+190,Organic Shredded Carrots,336,0.70,2,1
+191,Organic Tomato Basil Pasta Sauce,334,0.70,2,1
+192,Organic Leek,331,0.69,2,1
+193,Watermelon Chunks,330,0.69,2,1
+194,Organic Large Grade A Brown Eggs,328,0.68,2,1
+195,Shallot,327,0.68,2,1
+196,Vanilla Skyr Nonfat Yogurt,327,0.68,2,1
+197,Sustainably Soft Bath Tissue,326,0.68,2,1
+198,Original No Pulp 100% Florida Orange Juice,321,0.67,2,3
+199,Organic Fat Free Milk,320,0.67,2,1
+200,Organic Frozen Peas,320,0.67,2,1
+201,Reduced Fat 2% Milk,320,0.67,2,2
+202,Ezekiel 4:9 Bread Organic Sprouted Whole Grain,319,0.66,2,1
+203,Organic Green Cabbage,319,0.66,2,1
+204,Organic Mint,317,0.66,2,1
+205,Organic Spring Mix Salad,317,0.66,2,1
+206,Organic Unsalted Butter,316,0.66,2,1
+207,"YoKids Squeezers Organic Low-Fat Yogurt, Strawberry",316,0.66,2,1
+208,Macaroni & Cheese,315,0.66,2,1
+209,English Seedless Cucumber,314,0.65,2,1
+210,Sparkling Water Berry,313,0.65,2,1
+211,Black Beans,312,0.65,2,3
+212,Distilled Water,312,0.65,2,4
+213,Mango Chunks,312,0.65,2,1
+214,Pretzel Crisps Original Deli Style Pretzel Crackers,312,0.65,2,1
+215,Medium Navel Orange,311,0.65,2,1
+216,Organic Creamy Peanut Butter,309,0.64,2,1
+217,Organic Butternut Squash,307,0.64,2,1
+218,Unsalted Pure Irish Butter,307,0.64,2,1
+219,Vine Ripe Tomatoes,307,0.64,2,1
+220,Marinara Sauce,306,0.64,3,1
+221,Organic Yellow Peaches,306,0.64,3,1
+222,Pure Coconut Water,306,0.64,3,1
+223,Seedless Cucumbers,306,0.64,3,2
+224,"Super Spinach! Baby Spinach, Baby Bok Choy, Sweet Baby Kale",306,0.64,3,1
+225,Organic Bosc Pear,305,0.64,3,1
+226,Organic Cripps Pink Apples,304,0.63,3,1
+227,Organic Old Fashioned Rolled Oats,302,0.63,3,1
+228,Organic Yams,300,0.62,3,1
+229,Sourdough Bread,299,0.62,3,1
+230,Organic Large Green Asparagus,296,0.62,3,1
+231,Sugar Snap Peas,296,0.62,3,1
+232,Honeycrisp Apples,294,0.61,3,2
+233,Basil Pesto,292,0.61,3,1
+234,Iceberg Lettuce,292,0.61,3,3
+235,Organic Thyme,291,0.61,3,1
+236,Super Greens Salad,291,0.61,3,1
+237,Air Chilled Organic Boneless Skinless Chicken Breasts,290,0.60,3,1
+238,Berry Medley,289,0.60,3,1
+239,Organic Baby Spinach Salad,289,0.60,3,1
+240,Celery Hearts,288,0.60,3,1
+241,Chocolate Ice Cream,288,0.60,3,3
+242,"Cage Free Brown Eggs-Large, Grade A",286,0.60,3,3
+243,Classic Hummus,286,0.60,3,3
+244,Globe Eggplant,286,0.60,3,1
+245,Organic Dill,286,0.60,3,1
+246,Organic Medium Salsa,286,0.60,3,1
+247,Original Veggie Straws,286,0.60,3,1
+248,Orange Sparkling Water,283,0.59,3,1
+249,Asparation/Broccolini/Baby Broccoli,282,0.59,3,1
+250,Organic Bunch Beets,282,0.59,3,1
+251,Organic Tomato Paste,282,0.59,3,1
+252,Fridge Pack Cola,280,0.58,3,3
+253,Water,280,0.58,3,4
+254,Frozen Broccoli Florets,279,0.58,3,1
+255,Icelandic Style Skyr Blueberry Non-fat Yogurt,279,0.58,3,1
+256,Organic American Cheese Singles,278,0.58,3,1
+257,Organic Extra Virgin Olive Oil,278,0.58,3,2
+258,Organic Mexican Blend Finely Shredded Cheese,278,0.58,3,1
+259,Organic Large Brown Eggs,277,0.58,3,1
+260,2% Reduced Fat Organic Milk,276,0.57,3,1
+261,Organic AppleApple,276,0.57,3,1
+262,Total 2% Lowfat Greek Strained Yogurt with Peach,276,0.57,3,1
+263,XL Emerald White Seedless Grapes,273,0.57,3,1
+264,85% Lean Ground Beef,272,0.57,3,1
+265,"Flat Parsley, Bunch",272,0.57,3,1
+266,Sea Salt Pita Chips,272,0.57,3,1
+267,Toasted Coconut Almondmilk Blend,272,0.57,3,1
+268,Trilogy Kombucha Drink,272,0.57,3,1
+269,Blood Oranges,271,0.56,3,1
+270,Organic Romaine Hearts,271,0.56,3,1
+271,Sparkling Water,271,0.56,3,2
+272,Total 2% Greek Strained Yogurt with Cherry 5.3 oz,271,0.56,3,1
+273,Corn Tortillas,269,0.56,3,1
+274,Original Nooks & Crannies English Muffins,268,0.56,3,3
+275,Natural Chicken & Sage Breakfast Sausage,267,0.56,3,1
+276,Organic Green Seedless Grapes,267,0.56,3,1
+277,Ginger Ale,266,0.55,3,3
+278,Organic Tortilla Chips,266,0.55,3,2
+279,Sparkling Mineral Water,266,0.55,3,2
+280,Strawberry Preserves,264,0.55,3,1
+281,European Cucumber,263,0.55,3,3
+282,Total 0% Nonfat Plain Greek Yogurt,263,0.55,3,1
+283,Total 2% Lowfat Greek Strained Yogurt With Blueberry,262,0.55,3,1
+284,Grade A Large White Eggs,261,0.54,3,1
+285,Total 2% All Natural Plain Greek Yogurt,260,0.54,3,1
+286,Baby Cucumbers,259,0.54,3,2
+287,Green Seedless Grapes,259,0.54,3,2
+288,Tomato Ketchup,257,0.54,3,3
+289,Chocolate Chip Cookies,256,0.53,3,2
+290,"Dressing, Jersey Sweet Onion, Calorie Free",256,0.53,3,1
+291,Organic Baby Kale,255,0.53,3,1
+292,Organic Green Leaf Lettuce,255,0.53,3,1
+293,Organic Red Cabbage,255,0.53,3,1
+294,Cauliflower,254,0.53,3,1
+295,Organic Ketchup,254,0.53,3,1
+296,Guacamole,253,0.53,3,1
+297,Sea Salt & Vinegar Potato Chips,253,0.53,3,1
+298,Diced Tomatoes,252,0.53,3,1
+299,Grapefruit Sparkling Water,252,0.53,3,1
+300,Kale Greens,252,0.53,3,1
+301,Organic Turkey Bacon,252,0.53,3,1
+302,Original Pure Creamy Almond Milk,252,0.53,3,1
+303,Romaine Lettuce,252,0.53,3,1
+304,Sweet Kale Salad Mix,252,0.53,3,2
+305,Total 2% Lowfat Plain Greek Yogurt,252,0.53,3,1
+306,Lemon Hummus,251,0.52,3,1
+307,Spaghetti,249,0.52,3,1
+308,Organic Tomato Sauce,245,0.51,3,1
+309,Organic 21 Grain Thin Sliced Bread,244,0.51,3,1
+310,Organic Whipped Naturally Buttery Spread,244,0.51,3,1
+311,Chicken & Maple Breakfast Sausage,243,0.51,3,1
+312,Organic Shredded Mozzarella,243,0.51,3,1
+313,Whole Milk Plain Yogurt,243,0.51,3,1
+314,"Milk, Organic, Vitamin D",242,0.50,3,1
+315,Orange Juice,242,0.50,3,1
+316,Raisin Bran Cereal,242,0.50,3,1
+317,Organic Rainbow Carrots,241,0.50,3,1
+318,2% Reduced Fat DHA Omega-3 Reduced Fat Milk,240,0.50,3,1
+319,Mini Original Babybel Cheese,240,0.50,3,1
+320,Baked Aged White Cheddar Rice and Corn Puffs,239,0.50,3,1
+321,Packaged Grape Tomatoes,239,0.50,3,2
+322,Organic Unsweetened Vanilla Almond Milk,238,0.50,3,1
+323,Red Seedless Grapes,238,0.50,3,2
+324,Organic Iceberg Lettuce,237,0.49,3,1
+325,Cereal,236,0.49,3,3
+326,Organic Brown Rice,236,0.49,3,1
+327,Natural Artesian Water,235,0.49,3,4
+328,Red Potatoes,235,0.49,3,1
+329,Cola,234,0.49,4,3
+330,Organic Cheese Frozen Pizza,233,0.49,4,1
+331,Organic Whole Kernel Sweet Corn No Salt Added,233,0.49,4,1
+332,Italian Extra Virgin Olive Oil,232,0.48,4,1
+333,Citrus Mandarins Organic,231,0.48,4,1
+334,Organic Chicken Stock,231,0.48,4,1
+335,Organic Whole Milk with DHA Omega-3,231,0.48,4,1
+336,100 Calorie  Per Bag Popcorn,230,0.48,4,3
+337,Organic Salted Butter,230,0.48,4,1
+338,Pure & Natural Sour Cream,230,0.48,4,3
+339,Strawberry Rhubarb Yoghurt,230,0.48,4,1
+340,Mild Salsa,229,0.48,4,1
+341,Pita Chips Simply Naked,229,0.48,4,1
+342,Non Fat Raspberry Yogurt,228,0.47,4,1
+343,Organic Extra Large Grade AA Brown Eggs,228,0.47,4,1
+344,Organic Plain Greek Whole Milk Yogurt,228,0.47,4,1
+345,Roasted Pine Nut Hummus,228,0.47,4,2
+346,Vanilla Unsweetened Almond Milk,228,0.47,4,1
+347,Goat Cheese Crumbles,226,0.47,4,1
+348,Sinfully Sweet Campari Tomatoes,226,0.47,4,2
+349,Organic Free Range Chicken Broth,225,0.47,4,4
+350,Trail Mix,225,0.47,4,2
+351,Organic Thompson Seedless Raisins,223,0.46,4,1
+352,Grade A Large Eggs Cage Free Omega 3,222,0.46,4,1
+353,Original Hot Sauce,222,0.46,4,5
+354,Purified Water,222,0.46,4,3
+355,Tilapia Filet,222,0.46,4,1
+356,Green Tea With Ginseng and Honey,221,0.46,4,1
+357,Organic Low Sodium Chicken Broth,221,0.46,4,1
+358,Tomato Paste,220,0.46,4,1
+359,Whole Wheat Bread,220,0.46,4,1
+360,Blueberry Yoghurt,218,0.45,4,1
+361,Cran Raspberry Sparkling Water,218,0.45,4,1
+362,Total 2% All Natural Low Fat 2% Milkfat Greek Strained Yogurt,218,0.45,4,1
+363,Reduced Fat Milk 100% Lactose Free,217,0.45,4,1
+364,Dried Mango,215,0.45,4,2
+365,Original Semisoft Cheese,215,0.45,4,1
+366,Mint,214,0.45,4,1
+367,Rainbow Bell Peppers,214,0.45,4,2
+368,Red Leaf Lettuce,214,0.45,4,1
+369,Skim Milk,214,0.45,4,1
+370,Organic Red Delicious Apple,213,0.44,4,1
+371,White Corn,212,0.44,4,1
+372,Green Peas,211,0.44,4,1
+373,Organic Roasted Sliced Chicken Breast,211,0.44,4,1
+374,Coke Classic,210,0.44,4,3
+375,Passionfruit Sparkling Water,209,0.44,4,1
+376,Blackberry Cucumber Sparkling Water,208,0.43,4,1
+377,Uncured Slow Cooked Ham,208,0.43,4,1
+378,Mixed Fruit Fruit Snacks,207,0.43,4,2
+379,YoKids Blueberry & Strawberry/Vanilla Yogurt,207,0.43,4,1
+380,Organic English Cucumber,206,0.43,4,1
+381,Salted Tub of Butter,206,0.43,4,1
+382,Mandarin Oranges,205,0.43,4,1
+383,Tomato Sauce,205,0.43,4,1
+384,Vitamin D Organic Whole Milk,205,0.43,4,1
+385,Light Brown Sugar,204,0.42,4,1
+386,Organic Cauliflower,204,0.42,4,1
+387,Boomchickapop Sea Salt Popcorn,202,0.42,4,1
+388,Hint Of Sea Salt Almond Nut Thins,202,0.42,4,1
+389,Marinara Pasta Sauce,202,0.42,4,1
+390,Original Whipped Cream Cheese,202,0.42,4,3
+391,Real Mayonnaise,202,0.42,4,3
+392,Lime,201,0.42,4,1
+393,Organic Uncured Sliced Black Forest Ham,201,0.42,4,1
+394,Crushed Tomatoes,200,0.42,4,1
+395,Lemon Yogurt,200,0.42,4,1
+396,Medium Cheddar Cheese Block,200,0.42,4,1
+397,Organic Baby Kale Mix,200,0.42,4,1
+398,Organic Whole Cashews,200,0.42,4,1
+399,Organic Lowfat 1% Milk,199,0.41,4,1
+400,Super Soft Taco Flour Tortillas,198,0.41,4,3
+401,Eggo Homestyle Waffles,197,0.41,4,3
+402,Organic Chicken & Apple Sausage,197,0.41,4,1
+403,Organic Fuji Apples,197,0.41,4,2
+404,Organic Spinach Bunch,197,0.41,4,1
+405,Almonds & Sea Salt in Dark Chocolate,195,0.41,4,1
+406,Organic Strawberry Smoothie,195,0.41,4,1
+407,1% Lowfat Milk,194,0.40,4,1
+408,Gluten Free Whole Grain Bread,194,0.40,4,1
+409,I Heart Baby Kale,194,0.40,4,1
+410,No Pulp Calcium & Vitamin D Pure Orange Juice,194,0.40,4,1
+411,Whole Almonds,194,0.40,4,1
+412,Fresh Mozzarella Ball,193,0.40,4,1
+413,Organic Blue Corn Tortilla Chips,193,0.40,4,1
+414,Boneless Skinless Chicken Thighs,192,0.40,4,3
+415,Organic Chicken Broth,192,0.40,4,1
+416,Plain Greek Yogurt,192,0.40,4,1
+417,Sea Salt Potato Chips,192,0.40,4,1
+418,Organic Good Seed Bread,191,0.40,4,1
+419,Raspberry Preserves,191,0.40,4,1
+420,Smoked Turkey Breast Slices,191,0.40,4,1
+421,Organic Chicken Strips,190,0.40,4,1
+422,Organic Orange Bell Pepper,190,0.40,4,1
+423,Lemon Sparkling Water,189,0.39,4,1
+424,Organic Bunny Fruit Snacks Berry Patch,189,0.39,4,1
+425,Thin Crust Pepperoni Pizza,189,0.39,4,1
+426,0% Greek Strained Yogurt,188,0.39,4,2
+427,Chopped Walnuts,188,0.39,4,1
+428,Colby Cheese Sticks,188,0.39,4,1
+429,Plain Bagels,188,0.39,4,1
+430,"Yogurt, Strained Low-Fat, Coconut",188,0.39,4,1
+431,Almond Breeze Original Almond Milk,187,0.39,4,1
+432,Cinnamon Rolls with Icing,187,0.39,4,1
+433,Kiwi Sandia Sparkling Water,187,0.39,4,1
+434,Organic Apple Juice,187,0.39,4,1
+435,Chocolate Chip Cookie Dough Ice Cream,186,0.39,4,5
+436,Organic Sunday Bacon,186,0.39,4,1
+437,Total 0% Raspberry Yogurt,186,0.39,4,1
+438,Cage Free Large White Eggs,185,0.39,5,1
+439,Honeydew Melon,185,0.39,5,1
+440,Organic Low Sodium Vegetable Broth,185,0.39,5,1
+441,Organic Summer Strawberry Bunny Fruit Snacks,185,0.39,5,1
+442,Spaghetti Pasta,184,0.38,5,3
+443,Natural Artisan Water,183,0.38,5,4
+444,Taco Seasoning,183,0.38,5,1
+445,Vanilla Pure Almond Milk,183,0.38,5,1
+446,Cheddar Bunnies Snack Crackers,182,0.38,5,1
+447,Organic Chopped Spinach,181,0.38,5,1
+448,Organic Simply Naked Pita Chips,181,0.38,5,2
+449,Organic Vegetable Broth,181,0.38,5,1
+450,Natural Premium Coconut Water,180,0.38,5,1
+451,Kids Organic Chocolate Chip ZBars,179,0.37,5,1
+452,Non Fat Acai & Mixed Berries Yogurt,179,0.37,5,1
+453,"Organic Butterhead (Boston, Butter, Bibb) Lettuce",179,0.37,5,1
+454,Organic Macaroni Shells & Real Aged Cheddar,179,0.37,5,1
+455,Fresh CA Grown Eggs,178,0.37,5,3
+456,Organic 1% Low Fat Milk,178,0.37,5,1
+457,Pure Baking Soda,178,0.37,5,3
+458,Baby Arugula,176,0.37,5,1
+459,Crackers Cheddar Bunnies Snack Packs,176,0.37,5,1
+460,Dairy Free Unsweetened Coconut Milk,176,0.37,5,1
+461,Orange Calcium & Vitamin D Pulp Free,176,0.37,5,1
+462,Organic Strawberry Fruit Spread,176,0.37,5,1
+463,Organic Cinnamon Crunch Cereal,175,0.36,5,1
+464,Sliced Black Olives,175,0.36,5,1
+465,Sweet Potatoes,175,0.36,5,1
+466,Apple Cider Vinegar,174,0.36,5,4
+467,Coconut Water,174,0.36,5,4
+468,Organic Italian Salad,174,0.36,5,1
+469,Original Rice Pilaf Mix,174,0.36,5,3
+470,Pesto Tortellini  Bowls,174,0.36,5,1
+471,ALMONDBREEZE UNSWEETENED,173,0.36,5,1
+472,Alpine Spring Water,173,0.36,5,4
+473,Garlic & Fine Herbs Gournay Cheese,173,0.36,5,1
+474,Organic Honey Sweet Whole Wheat Bread,173,0.36,5,1
+475,Organic Multigrain Waffles,173,0.36,5,1
+476,Organic Red Potato,173,0.36,5,1
+477,Shredded Sharp Cheddar Cheese,173,0.36,5,3
+478,Organic Kale Greens,172,0.36,5,1
+479,Reduced Fat Milk,172,0.36,5,4
+480,Naturals Chicken Nuggets,171,0.36,5,1
+481,Organic Whole Grassmilk Milk,171,0.36,5,1
+482,Raspberry Yoghurt,171,0.36,5,1
+483,Scoops! Tortilla Chips,171,0.36,5,3
+484,Curate Cherry Lime Sparkling Water,170,0.35,5,1
+485,Organic Medjool Dates,170,0.35,5,1
+486,Oven Roasted Turkey,170,0.35,5,1
+487,"Parsley, Italian (Flat), New England Grown",170,0.35,5,1
+488,Firm Tofu,169,0.35,5,1
+489,Organic Original Hommus,169,0.35,5,1
+490,Organic Sliced White Mushrooms,168,0.35,5,1
+491,Sweet Potato Yam,168,0.35,5,1
+492,Walnut Halves & Pieces,168,0.35,5,1
+493,Organic Whole Grain Wheat English Muffins,166,0.35,5,1
+494,Penne Pasta,166,0.35,5,3
+495,Gluten Free Chocolate Chip Cookies,165,0.34,5,1
+496,Organic Bagged Carrots,165,0.34,5,1
+497,Organic Plain Whole Milk Yogurt,165,0.34,5,1
+498,Organic Spaghetti Squash,165,0.34,5,1
+499,Sliced White Mushrooms,165,0.34,5,1
+500,Cream Cheese Spread,164,0.34,5,1
+501,Grated Parmesan Cheese,164,0.34,5,1
+502,Macaroni Shells & White Cheddar Cheese,164,0.34,5,1
+503,Organic Rosemary,164,0.34,5,1
+504,"Organic Milk Reduced Fat, 2% Milkfat",163,0.34,5,1
+505,Organic Romaine Leaf,163,0.34,5,1
+506,Serrano Chile Peppers,163,0.34,5,1
+507,Black Plum,162,0.34,5,1
+508,Kiwi,162,0.34,5,2
+509,Vitamin D Whole Milk,162,0.34,5,3
+510,Aluminum Foil,161,0.34,5,5
+511,Organic Pinto Beans,161,0.34,5,1
+512,Organic Small Curd Cottage Cheese,161,0.34,5,1
+513,Broccoli Florettes,160,0.33,5,2
+514,Seedless Small Watermelon,160,0.33,5,1
+515,Vanilla Ice Cream,160,0.33,5,3
+516,Authentic French Brioche Hamburger Buns,159,0.33,5,1
+517,Honey Yoghurt,159,0.33,5,1
+518,Natural Sharp Cheddar Sliced Cheese,159,0.33,5,3
+519,Organic Distilled White Vinegar,159,0.33,5,1
+520,Organic Greek Whole Milk Blended Vanilla Bean Yogurt,159,0.33,5,1
+521,Organic Raw Unfiltered Apple Cider Vinegar,159,0.33,5,1
+522,Organic Sliced Peaches,159,0.33,5,1
+523,Aged White Cheddar Baked Rice & Corn Puffs Gluten Free Lunch Packs,158,0.33,5,1
+524,Garlic Hummus,157,0.33,5,1
+525,Organic Dark Chocolate Peanut Butter Cups,157,0.33,5,1
+526,Organic Green Beans,157,0.33,5,2
+527,Red Mango,157,0.33,5,1
+528,Organic Mixed Vegetables,156,0.33,5,1
+529,Butternut Squash,155,0.32,5,1
+530,Organic Yellow Squash,154,0.32,5,1
+531,Penne Rigate,154,0.32,5,1
+532,Bunny-Luv Fresh Organic Carrots,153,0.32,5,1
+533,Potato Yukon Gold Organic,153,0.32,5,1
+534,Select-A-Size White Paper Towels,152,0.32,5,3
+535,Mild Cheddar Cheese Sticks,150,0.31,5,1
+536,Pulp Free Orange Juice,150,0.31,5,3
+537,Cucumber & Garlic  Tzatziki,149,0.31,5,1
+538,Cauliflower Florets,148,0.31,5,2
+539,Organic Dijon Mustard,148,0.31,5,5
+540,Organic Whole Wheat Bread,148,0.31,5,1
+541,Roasted & Salted Almonds,148,0.31,5,1
+542,Total 0% with Honey Nonfat Greek Strained Yogurt,147,0.31,5,1
+543,White Giant Paper Towel Rolls,146,0.30,5,3
+544,Organic Red On the Vine Tomato,145,0.30,5,1
+545,Squeeze Tomato Ketchup,145,0.30,5,3
+546,Goldfish Cheddar Baked Snack Crackers,144,0.30,5,3

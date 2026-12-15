@@ -33,6 +33,7 @@ Picking policies:
 | `pick_examples.py` | the 100-order wave of split 0 in single order picking (SKUs per tour) and in batch picking (orders and SKUs per batch) (Tables 4.8 and 4.9) |
 | `single_vs_batch_example.py` | the same four orders picked as single orders and as one batch (Figure 3.2) |
 | `snapshot.py`, `fig_plans.py`, `visual_manual.py` | figures and animation |
+| `sku_classes.py` | frequency classes and data-mining clusters of the 546 SKUs (Appendix A) |
 
 ## Running
 
